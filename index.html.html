@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Phrasal Verbs Master — IANAH English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04071a;--blue:#00d4ff;--gold:#ffd234;--red:#ff3355;--green:#00ff88;--purple:#bf5fff;--c1:#080d24;--c2:#0c1230;--lv1:#00ff88;--lv2:#ffd234;--lv3:#ff3355}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:var(--bg);font-family:"Nunito",sans-serif;color:#fff;overflow:hidden;user-select:none}
+#bgcanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;transition:opacity .35s,transform .35s}
+.page.hidden{opacity:0;pointer-events:none;transform:scale(.97)}
+
+/* WELCOME */
+.logo{font-family:"Orbitron",sans-serif;font-size:10px;letter-spacing:4px;color:rgba(0,212,255,.55);margin-bottom:16px}
+.hero{font-family:"Fredoka One",cursive;font-size:clamp(42px,8vw,90px);background:linear-gradient(135deg,#fff,var(--blue),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center}
+.tagline{font-size:clamp(13px,1.8vw,17px);color:rgba(255,255,255,.42);font-weight:700;margin:8px 0 22px;text-align:center}
+.pick{font-family:"Fredoka One",cursive;font-size:clamp(16px,2.2vw,24px);color:rgba(255,255,255,.75);margin-bottom:16px}
+.lvl-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.lvl-card{border-radius:20px;padding:22px 18px;cursor:pointer;border:3px solid;flex:1;min-width:200px;max-width:240px;transition:all .28s;position:relative;overflow:hidden}
+.lvl-card:hover{transform:translateY(-7px)}
+.lvl-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.07),transparent 60%);pointer-events:none}
+.c1{background:rgba(0,255,136,.07);border-color:var(--lv1)}.c1:hover{box-shadow:0 18px 50px rgba(0,255,136,.28)}
+.c2{background:rgba(255,210,52,.07);border-color:var(--lv2)}.c2:hover{box-shadow:0 18px 50px rgba(255,210,52,.28)}
+.c3{background:rgba(255,51,85,.07);border-color:var(--lv3)}.c3:hover{box-shadow:0 18px 50px rgba(255,51,85,.28)}
+.lem{font-size:30px;margin-bottom:8px}
+.lbadge{font-family:"Orbitron",sans-serif;font-size:9px;letter-spacing:2px;padding:3px 10px;border-radius:100px;border:1px solid;margin-bottom:9px;display:inline-block}
+.ltitle{font-family:"Fredoka One",cursive;font-size:clamp(18px,2.5vw,24px);margin-bottom:5px}
+.ldesc{font-size:11px;color:rgba(255,255,255,.45);line-height:1.5;font-weight:600}
+.lcount{font-family:"Orbitron",sans-serif;font-size:9px;color:rgba(255,255,255,.28);margin-top:8px}
+
+/* APP */
+#app{padding:0;justify-content:flex-start}
+.hdr{display:flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;min-height:46px;width:100%}
+.hlvl{font-family:"Orbitron",sans-serif;font-size:9px;letter-spacing:2px;padding:3px 11px;border-radius:100px;border:1px solid}
+.hxp{display:flex;align-items:center;gap:7px;margin-left:auto}
+.hxpl{font-family:"Orbitron",sans-serif;font-size:9px;color:rgba(255,255,255,.32)}
+.hxpb{width:90px;height:6px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden}
+.hxpf{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:100px;transition:width .5s}
+.hxpn{font-family:"Orbitron",sans-serif;font-size:10px;color:var(--gold)}
+.hbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.42);padding:3px 10px;border-radius:7px;font-size:10px;cursor:pointer;font-family:"Nunito",sans-serif;font-weight:700;transition:all .2s;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.12);color:#fff}
+.tabs{display:flex;width:100%;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.tab{flex:1;padding:9px 4px;text-align:center;cursor:pointer;font-family:"Fredoka One",cursive;font-size:clamp(11px,1.3vw,14px);color:rgba(255,255,255,.32);border-bottom:3px solid transparent;transition:all .22s;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tab .ti{font-size:16px}.tab:hover{color:rgba(255,255,255,.65)}.tab.on{color:var(--blue);border-bottom-color:var(--blue)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;width:100%}
+.scroll::-webkit-scrollbar{width:4px}.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+.panel{display:none;padding:14px 16px 80px;animation:fi .28s ease}
+.panel.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.sh{font-family:"Fredoka One",cursive;font-size:clamp(19px,2.8vw,30px);margin-bottom:3px}
+.ss{font-size:clamp(11px,1.3vw,13px);color:rgba(255,255,255,.38);font-weight:600;margin-bottom:14px}
+.sep{height:1px;background:rgba(255,255,255,.06);margin:16px 0}
+
+/* COMIC */
+.comic{border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.08);margin-bottom:18px}
+.cpanel{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:2px solid rgba(255,255,255,.05);background:rgba(255,255,255,.03);transition:background .25s}
+.cpanel:last-child{border-bottom:none}.cpanel:hover{background:rgba(255,255,255,.06)}
+.cchar{font-size:clamp(28px,4vw,44px);flex-shrink:0;width:56px;text-align:center}
+.cbub{background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px;flex:1;border:1px solid rgba(255,255,255,.08)}
+.cname{font-family:"Orbitron",sans-serif;font-size:8px;letter-spacing:2px;color:rgba(255,255,255,.32);margin-bottom:3px}
+.ctxt{font-size:clamp(12px,1.5vw,15px);font-weight:700;line-height:1.4}
+.chl{color:var(--gold);font-family:"Fredoka One",cursive;font-size:clamp(13px,1.6vw,17px)}
+.cres{text-align:center;padding:16px;background:linear-gradient(135deg,rgba(0,212,255,.07),rgba(255,210,52,.07));border-top:2px solid rgba(0,212,255,.2)}
+.formula{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.fbox{font-family:"Fredoka One",cursive;font-size:clamp(16px,2.5vw,30px);padding:7px 14px;border-radius:10px;border:2px solid}
+.fv{background:rgba(0,212,255,.1);border-color:var(--blue);color:var(--blue)}
+.fp{background:rgba(255,210,52,.1);border-color:var(--gold);color:var(--gold)}
+.fr{background:rgba(255,51,85,.1);border-color:var(--red);color:var(--red)}
+.fsign{font-family:"Fredoka One",cursive;font-size:26px;color:rgba(255,255,255,.2)}
+
+/* LEGO */
+.lego-zone{background:rgba(255,255,255,.03);border-radius:16px;padding:16px;margin-bottom:18px;border:2px solid rgba(255,255,255,.07);text-align:center}
+.lego-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.brick-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.brick{padding:10px 16px;border-radius:11px;font-family:"Fredoka One",cursive;font-size:clamp(18px,2.8vw,32px);border:3px solid;transition:all .25s}
+.bv{background:rgba(0,212,255,.1);border-color:var(--blue);color:var(--blue)}
+.bp{background:rgba(255,210,52,.1);border-color:var(--gold);color:var(--gold)}
+.br{background:linear-gradient(135deg,rgba(255,51,85,.15),rgba(255,210,52,.15));border-color:var(--red);color:#fff}
+.blbl{font-size:9px;color:rgba(255,255,255,.32);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lsgn{font-family:"Fredoka One",cursive;font-size:26px;color:rgba(255,255,255,.18)}
+.lmean{font-size:clamp(14px,1.8vw,20px);color:rgba(255,255,255,.65);font-weight:700;margin-top:2px}
+.ltip{font-size:11px;color:rgba(255,210,52,.52);margin-top:2px;font-weight:700}
+.lnav{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.ldot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16);cursor:pointer;transition:all .2s}
+.ldot.on{background:var(--blue);width:22px;border-radius:4px}
+
+/* PARTICLES */
+.part-section{margin-bottom:16px}
+.phdr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:13px;margin-bottom:9px;border:2px solid;cursor:pointer;transition:all .25s}
+.phdr:hover{transform:translateX(3px)}
+.pbig{font-family:"Fredoka One",cursive;font-size:clamp(26px,4.5vw,46px);min-width:65px;text-align:center}
+.plogic{font-family:"Fredoka One",cursive;font-size:clamp(13px,1.8vw,18px);margin-bottom:2px}
+.psub{font-size:11px;color:rgba(255,255,255,.42);font-weight:600}
+.pexrow{display:flex;flex-wrap:wrap;gap:6px}
+.pex{font-family:"Fredoka One",cursive;font-size:clamp(10px,1.2vw,13px);padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:default;transition:all .2s}
+.pex:hover{background:rgba(255,255,255,.1);transform:scale(1.04)}
+
+/* RULES */
+.rule-split{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:18px}
+@media(max-width:580px){.rule-split{grid-template-columns:1fr}}
+.rbox{border-radius:14px;padding:14px;border:2px solid}
+.rtitle{font-family:"Fredoka One",cursive;font-size:clamp(14px,1.9vw,20px);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.rex{background:rgba(0,0,0,.2);border-radius:9px;padding:8px 11px;margin-bottom:6px}
+.ren{font-family:"Fredoka One",cursive;font-size:clamp(11px,1.4vw,15px);margin-bottom:2px}
+.rnote{font-size:10px;font-weight:700}
+.warn{background:rgba(255,210,52,.07);border:2px solid rgba(255,210,52,.28);border-radius:9px;padding:8px 11px;margin-bottom:6px}
+.rlist{font-size:10px;color:rgba(255,255,255,.38);font-weight:700;padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.05);line-height:1.7}
+
+/* THEMES */
+.theme-hdr{font-family:"Fredoka One",cursive;font-size:clamp(14px,2vw,20px);color:rgba(255,255,255,.75);margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;margin-bottom:14px}
+.tcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 11px;cursor:default;transition:all .2s}
+.tcard:hover{background:rgba(255,255,255,.08)}
+.tpv{font-family:"Fredoka One",cursive;font-size:clamp(13px,1.7vw,17px);margin-bottom:1px}
+.tm{font-size:10px;color:rgba(255,255,255,.4);font-weight:700;margin-bottom:3px}
+.te{font-size:10px;color:rgba(255,255,255,.52);font-style:italic}
+
+/* LAB */
+.fc-wrap{background:rgba(255,255,255,.03);border-radius:16px;padding:12px;border:2px solid rgba(255,255,255,.07);margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#fusionCanvas{border-radius:11px;background:rgba(0,0,0,.3);flex-shrink:0}
+.fi{flex:1;min-width:170px}
+.fi-wait{font-family:"Fredoka One",cursive;font-size:clamp(12px,1.6vw,16px);color:rgba(255,255,255,.16);text-align:center;padding:14px}
+.fi-res{animation:pop .38s cubic-bezier(.4,0,.2,1)}
+@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+.fi-pv{font-family:"Fredoka One",cursive;font-size:clamp(20px,3.2vw,36px);background:linear-gradient(135deg,var(--blue),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.fi-m{font-size:clamp(13px,1.7vw,17px);font-weight:800;color:#fff;margin-bottom:3px}
+.fi-e{font-size:clamp(10px,1.2vw,14px);color:rgba(255,255,255,.42);font-style:italic;margin-bottom:5px}
+.fi-t{font-size:clamp(10px,1.1vw,12px);background:rgba(255,210,52,.07);border:1px solid rgba(255,210,52,.2);border-radius:8px;padding:4px 10px;color:rgba(255,210,52,.72);font-weight:700}
+.lab-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+@media(max-width:640px){.lab-cols{grid-template-columns:1fr}}
+.lcol-h{font-family:"Orbitron",sans-serif;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.28);margin-bottom:8px}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.vbtn,.pbtn{padding:6px 3px;border-radius:8px;cursor:pointer;font-family:"Fredoka One",cursive;text-align:center;border:2px solid;transition:all .18s;font-size:clamp(9px,1.2vw,13px)}
+.vbtn{background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.26);color:var(--blue)}
+.vbtn:hover,.vbtn.on{background:rgba(0,212,255,.2);border-color:var(--blue);transform:scale(1.06)}
+.pbtn{background:rgba(255,255,255,.04);font-size:clamp(8px,1vw,11px)}
+.pbtn:hover,.pbtn.on{background:rgba(255,255,255,.14);transform:scale(1.06)}
+
+/* GAMES */
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:16px}
+@media(max-width:500px){.games-grid{grid-template-columns:1fr}}
+.gcard{border-radius:16px;padding:16px;border:2px solid;cursor:pointer;transition:all .26s;text-align:center;position:relative;overflow:hidden}
+.gcard::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.06),transparent 55%);pointer-events:none}
+.gcard:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.gicon{font-size:clamp(34px,5vw,52px);margin-bottom:8px}
+.gname{font-family:"Fredoka One",cursive;font-size:clamp(16px,2.2vw,22px);margin-bottom:3px}
+.gdesc{font-size:clamp(10px,1.2vw,12px);color:rgba(255,255,255,.42);font-weight:600}
+
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(12px)}
+.overlay.hidden{display:none}
+.ovh{display:flex;align-items:center;gap:10px;margin-bottom:14px;width:100%;max-width:660px}
+.ovtitle{font-family:"Fredoka One",cursive;font-size:clamp(19px,2.8vw,30px);flex:1}
+.ovscore{font-family:"Orbitron",sans-serif;font-size:11px;color:rgba(255,255,255,.32);margin-left:auto}
+.ovclose{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ovclose:hover{background:rgba(255,51,85,.28);border-color:var(--red)}
+.ovbody{width:100%;max-width:660px;background:rgba(255,255,255,.04);border-radius:20px;padding:20px;border:2px solid rgba(255,255,255,.08);max-height:78vh;overflow-y:auto}
+.ovbody::-webkit-scrollbar{width:4px}.ovbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+
+/* MEMORY */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mcard{border-radius:11px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);cursor:pointer;transition:all .26s;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:"Fredoka One",cursive;font-size:clamp(9px,1.3vw,13px);text-align:center;padding:6px}
+.mcard:hover{background:rgba(255,255,255,.09)}
+.mcard.flip{background:rgba(0,212,255,.1);border-color:var(--blue)}
+.mcard.match{background:rgba(0,255,136,.12);border-color:var(--green);cursor:default;animation:mpop .32s ease}
+@keyframes mpop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.mcard.hide{font-size:20px;color:rgba(255,255,255,.1)}
+
+/* FILL BLANK */
+.fbq{font-family:"Fredoka One",cursive;font-size:clamp(17px,2.6vw,28px);text-align:center;margin:13px 0;line-height:1.5}
+.fbblank{display:inline-block;min-width:110px;border-bottom:3px solid var(--gold);color:var(--gold);padding:2px 6px;vertical-align:bottom}
+.fbopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fbopt{padding:10px;border-radius:10px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;font-family:"Fredoka One",cursive;font-size:clamp(12px,1.6vw,17px);text-align:center;transition:all .18s;color:rgba(255,255,255,.75)}
+.fbopt:hover:not(.dis){background:rgba(255,255,255,.1);transform:scale(1.02)}
+.fbopt.cor{background:rgba(0,255,136,.12);border-color:var(--green);color:var(--green)}
+.fbopt.wrg{background:rgba(255,51,85,.1);border-color:var(--red);color:var(--red)}
+.fbopt.dis{cursor:default}
+
+/* SPEED */
+.stimer{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.stime{font-family:"Orbitron",sans-serif;font-size:24px;color:var(--red);min-width:50px}
+.stimebar{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden}
+.stimefill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));border-radius:100px;transition:width .1s linear}
+.spv{font-family:"Fredoka One",cursive;font-size:clamp(24px,4.5vw,48px);text-align:center;color:var(--blue);margin:9px 0;text-shadow:0 0 26px rgba(0,212,255,.4)}
+.sopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sopt{padding:10px;border-radius:10px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;font-size:clamp(11px,1.5vw,16px);text-align:center;transition:all .18s;font-weight:700}
+.sopt:hover:not(.dis){background:rgba(255,255,255,.1);transform:scale(1.02)}
+.sopt.cor{background:rgba(0,255,136,.12);border-color:var(--green);color:var(--green)}
+.sopt.wrg{background:rgba(255,51,85,.1);border-color:var(--red);color:var(--red)}
+.sopt.dis{cursor:default}
+
+/* FLASHCARD */
+.fcwrap{perspective:1000px;margin:0 auto;max-width:360px}
+.fcard{border-radius:20px;min-height:180px;cursor:pointer;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.4,0,.2,1);position:relative}
+.fcard.flipped{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid}
+.ffront{background:rgba(0,212,255,.08);border-color:var(--blue)}
+.fback{background:rgba(0,255,136,.08);border-color:var(--green);transform:rotateY(180deg)}
+.fcpv{font-family:"Fredoka One",cursive;font-size:clamp(24px,4.5vw,44px);color:var(--blue);text-align:center}
+.fchint{font-size:11px;color:rgba(255,255,255,.26);margin-top:7px}
+.fcm{font-family:"Fredoka One",cursive;font-size:clamp(18px,2.8vw,26px);color:var(--green);text-align:center;margin-bottom:6px}
+.fce{font-size:clamp(10px,1.3vw,14px);color:rgba(255,255,255,.52);text-align:center;font-style:italic}
+.fcnav{display:flex;gap:9px;justify-content:center;margin-top:12px}
+
+/* DICT */
+.dctrl{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dsearch{flex:1;min-width:150px;padding:8px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);color:#fff;font-family:"Nunito",sans-serif;font-size:13px;font-weight:700;outline:none;transition:border-color .2s}
+.dsearch:focus{border-color:var(--blue)}.dsearch::placeholder{color:rgba(255,255,255,.26)}
+.dsel{padding:8px 11px;border-radius:10px;border:2px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);color:rgba(255,255,255,.62);font-family:"Nunito",sans-serif;font-size:11px;font-weight:700;cursor:pointer;outline:none;transition:border-color .2s}
+.dsel:hover{border-color:rgba(255,255,255,.28)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dcard{border-radius:13px;padding:12px;border:2px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);transition:all .24s}
+.dcard:hover{background:rgba(255,255,255,.08);transform:translateY(-2px);box-shadow:0 11px 28px rgba(0,0,0,.4)}
+.dpv{font-family:"Fredoka One",cursive;font-size:clamp(16px,2.2vw,21px);margin-bottom:2px}
+.dm{font-size:clamp(10px,1.2vw,12px);color:rgba(255,255,255,.42);font-weight:700;margin-bottom:6px;font-style:italic}
+.de{font-size:clamp(10px,1.2vw,12px);color:rgba(255,255,255,.7);font-weight:600;padding:5px 8px;background:rgba(0,0,0,.2);border-radius:7px;line-height:1.5}
+.df{font-size:10px;color:rgba(255,255,255,.3);font-style:italic;margin-top:3px}
+.dtip{margin-top:5px;font-size:9px;color:rgba(255,210,52,.62);font-weight:700;padding:3px 7px;border-radius:5px;background:rgba(255,210,52,.07)}
+.dbadges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.dbadge{font-family:"Orbitron",sans-serif;font-size:7px;padding:2px 6px;border-radius:4px;border:1px solid;letter-spacing:1px}
+.dempty{text-align:center;padding:32px;color:rgba(255,255,255,.2);font-family:"Fredoka One",cursive;font-size:18px}
+
+/* PROGRESS */
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:580px){.pstats{grid-template-columns:repeat(2,1fr)}}
+.pscard{border-radius:13px;padding:13px;text-align:center;border:2px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+.psn{font-family:"Orbitron",sans-serif;font-size:clamp(19px,3.5vw,30px);font-weight:900;margin-bottom:3px}
+.psl{font-size:10px;color:rgba(255,255,255,.36);font-weight:700}
+.lpb-lbl{font-family:"Fredoka One",cursive;font-size:16px;margin-bottom:7px;display:flex;justify-content:space-between}
+.lpb-track{height:16px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden;margin-bottom:18px}
+.lpb-fill{height:100%;border-radius:100px;transition:width 1s ease}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px}
+.ach{border-radius:12px;padding:12px;text-align:center;border:2px solid;transition:all .26s}
+.ach.locked{opacity:.3;filter:grayscale(1)}.ach.unlocked{animation:ap .42s cubic-bezier(.4,0,.2,1)}
+@keyframes ap{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.achi{font-size:30px;margin-bottom:4px}.achn{font-family:"Fredoka One",cursive;font-size:12px;margin-bottom:2px}
+.achd{font-size:9px;color:rgba(255,255,255,.36);font-weight:600}
+
+/* GENERIC */
+.btn{padding:9px 20px;border-radius:12px;border:none;color:#fff;font-family:"Fredoka One",cursive;font-size:clamp(13px,1.7vw,17px);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btnb{background:linear-gradient(135deg,var(--blue),#0055dd);box-shadow:0 5px 15px rgba(0,212,255,.25)}.btnb:hover{transform:scale(1.05)}
+.btns{padding:7px 15px;font-size:12px;border-radius:9px}
+.toast{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);border-radius:12px;padding:8px 20px;font-family:"Fredoka One",cursive;font-size:15px;z-index:999;animation:ti .25s ease;white-space:nowrap;border:2px solid}
+.toast.ok{background:rgba(0,255,136,.12);border-color:var(--green);color:var(--green)}
+.toast.err{background:rgba(255,51,85,.12);border-color:var(--red);color:var(--red)}
+@keyframes ti{from{transform:translateX(-50%) translateY(16px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.feedback{font-family:"Fredoka One",cursive;font-size:clamp(12px,1.7vw,18px);text-align:center;margin-top:9px;min-height:30px}
+
+/* 3-WORD LAB */
+.p3grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.p3btn{padding:6px 4px;border-radius:8px;cursor:pointer;font-family:"Fredoka One",cursive;text-align:center;border:2px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);transition:all .18s;font-size:clamp(9px,1.1vw,12px);color:rgba(255,255,255,.45)}
+.p3btn:hover,.p3btn.on{background:rgba(255,255,255,.12);border-style:solid;border-color:var(--purple);color:var(--purple);transform:scale(1.06)}
+.p3-label{font-family:"Orbitron",sans-serif;font-size:9px;letter-spacing:2px;color:rgba(191,95,255,.5);margin-top:10px;margin-bottom:6px}
+#p3-section{display:none}
+/* MUSIC TOGGLE */
+.music-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4);padding:3px 10px;border-radius:7px;font-size:11px;cursor:pointer;font-family:"Nunito",sans-serif;font-weight:700;transition:all .2s;white-space:nowrap}
+.music-btn.on{background:rgba(0,229,204,.12);border-color:var(--cyan);color:var(--cyan)}
+.music-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+/* COURSES PAGE */
+.cours-hero{text-align:center;padding:20px 0 16px;border-bottom:2px solid rgba(255,255,255,.07);margin-bottom:20px}
+.cours-logo{font-family:"Orbitron",sans-serif;font-size:9px;letter-spacing:3px;color:rgba(0,212,255,.55);margin-bottom:8px}
+.cours-title{font-family:"Fredoka One",cursive;font-size:clamp(24px,4vw,42px);background:linear-gradient(135deg,#fff,var(--blue),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cours-sub{font-size:clamp(12px,1.5vw,15px);color:rgba(255,255,255,.45);font-weight:700;margin-top:6px}
+.cours-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+.cours-card{border-radius:20px;padding:20px;border:2px solid;position:relative;overflow:hidden;transition:all .3s}
+.cours-card:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(0,0,0,.5)}
+.cours-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.06),transparent 60%);pointer-events:none}
+.cc-badge{display:inline-block;font-family:"Orbitron",sans-serif;font-size:8px;letter-spacing:2px;padding:3px 10px;border-radius:100px;border:1px solid;margin-bottom:10px}
+.cc-name{font-family:"Fredoka One",cursive;font-size:clamp(20px,2.8vw,28px);margin-bottom:4px}
+.cc-desc{font-size:12px;color:rgba(255,255,255,.5);font-weight:600;line-height:1.5;margin-bottom:12px}
+.cc-price{font-family:"Fredoka One",cursive;font-size:clamp(26px,4vw,38px);margin-bottom:2px}
+.cc-freq{font-size:11px;color:rgba(255,255,255,.38);font-weight:600}
+.cc-features{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.cc-feat{font-size:11px;font-weight:700;color:rgba(255,255,255,.62);display:flex;align-items:center;gap:6px}
+.cours-pop{position:absolute;top:12px;right:12px;background:var(--gold);color:#000;font-family:"Orbitron",sans-serif;font-size:8px;letter-spacing:1px;padding:3px 9px;border-radius:100px;font-weight:700}
+.contact-section{background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.09);border-radius:18px;padding:20px;margin-bottom:20px;text-align:center}
+.contact-title{font-family:"Fredoka One",cursive;font-size:clamp(18px,2.5vw,26px);margin-bottom:6px}
+.contact-sub{font-size:13px;color:rgba(255,255,255,.45);font-weight:600;margin-bottom:16px}
+.contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cbtn-wa{background:linear-gradient(135deg,#25d366,#128c7e);border:none;color:#fff;padding:12px 22px;border-radius:13px;font-family:"Fredoka One",cursive;font-size:clamp(15px,2vw,18px);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;box-shadow:0 5px 18px rgba(37,211,102,.3)}
+.cbtn-wa:hover{transform:scale(1.05);box-shadow:0 9px 25px rgba(37,211,102,.5)}
+.cbtn-em{background:linear-gradient(135deg,var(--blue),#0055dd);border:none;color:#fff;padding:12px 22px;border-radius:13px;font-family:"Fredoka One",cursive;font-size:clamp(15px,2vw,18px);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;box-shadow:0 5px 18px rgba(0,212,255,.25)}
+.cbtn-em:hover{transform:scale(1.05)}
+.cours-info{background:linear-gradient(135deg,rgba(0,212,255,.07),rgba(255,210,52,.07));border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-bottom:20px;text-align:center}
+.cours-info-t{font-family:"Fredoka One",cursive;font-size:clamp(15px,2vw,20px);margin-bottom:5px}
+.cours-info-d{font-size:12px;color:rgba(255,255,255,.5);font-weight:600;line-height:1.6}
+</style>
+</head>
+<body>
+<canvas id="bgcanvas"></canvas>
+
+<div class="page" id="pg-welcome">
+  <div class="logo">IANAH ENGLISH CENTER — COACH APPOLINAIRE</div>
+  <div class="hero">PHRASAL VERBS</div>
+  <div class="tagline">Le systeme complet pour maitriser les phrasal verbs — de zero a expert</div>
+  <div class="pick">Quel est ton niveau ?</div>
+  <div class="lvl-cards">
+    <div class="lvl-card c1" id="lvl-btn-1">
+      <div class="lem">🌱</div>
+      <div class="lbadge" style="border-color:var(--lv1);color:var(--lv1)">DEBUTANT</div>
+      <div class="ltitle" style="color:var(--lv1)">Je commence</div>
+      <div class="ldesc">Tu n as jamais appris les phrasal verbs. On t explique TOUT comme si tu avais 6 ans ! Simple, clair, amusant.</div>
+      <div class="lcount">30 phrasal verbs · Jeux simples</div>
+    </div>
+    <div class="lvl-card c2" id="lvl-btn-2">
+      <div class="lem">🔥</div>
+      <div class="lbadge" style="border-color:var(--lv2);color:var(--lv2)">INTERMEDIAIRE</div>
+      <div class="ltitle" style="color:var(--lv2)">Je progresse</div>
+      <div class="ldesc">Tu connais les bases. Enrichis ton vocabulaire avec les phrasal verbs les plus utilises au quotidien.</div>
+      <div class="lcount">65 phrasal verbs · Amour, argent, travail</div>
+    </div>
+    <div class="lvl-card c3" id="lvl-btn-3">
+      <div class="lem">⚡</div>
+      <div class="lbadge" style="border-color:var(--lv3);color:var(--lv3)">AVANCE</div>
+      <div class="ltitle" style="color:var(--lv3)">Je maitrise</div>
+      <div class="ldesc">Tu parles anglais mais les expressions avancees restent complexes. Passe au niveau natif !</div>
+      <div class="lcount">81+ phrasal verbs · Expressions idiomatiques</div>
+    </div>
+  </div>
+</div>
+
+<div class="page hidden" id="pg-app">
+  <div class="hdr">
+    <div class="hlvl" id="h-lvl">DEBUTANT</div>
+    <div class="hxp">
+      <span class="hxpl">XP</span>
+      <div class="hxpb"><div class="hxpf" id="h-xpf" style="width:0%"></div></div>
+      <span class="hxpn" id="h-xpn">0</span>
+    </div>
+    <button class="music-btn" id="music-btn">🎵 Musique</button>
+    <button class="hbtn" id="h-back">🔄 Changer</button>
+  </div>
+  <div class="tabs">
+    <div class="tab on" data-tab="lesson"><span class="ti">📚</span>Lecon</div>
+    <div class="tab" data-tab="lab"><span class="ti">⚗️</span>Labo</div>
+    <div class="tab" data-tab="games"><span class="ti">🎮</span>Jeux</div>
+    <div class="tab" data-tab="dict"><span class="ti">📖</span>Dico</div>
+    <div class="tab" data-tab="progress"><span class="ti">🏆</span>Progres</div>
+    <div class="tab" data-tab="cours"><span class="ti">📞</span>Cours</div>
+  </div>
+  <div class="scroll">
+
+    <!-- LESSON -->
+    <div class="panel on" id="panel-lesson">
+      <div class="sh">📚 C est quoi un Phrasal Verb ?</div>
+      <div class="ss">Une histoire pour tout comprendre en 2 minutes</div>
+      <div class="comic">
+        <div class="cpanel">
+          <div class="cchar">👦🏾</div>
+          <div class="cbub"><div class="cname">KOFI — L etudiant</div><div class="ctxt">Mon ami m a dit : <span class="chl">"I'm going to break up with Sarah."</span> J ai cru qu il allait la CASSER en morceaux ! 😱</div></div>
+        </div>
+        <div class="cpanel">
+          <div class="cchar">👩🏻‍🏫</div>
+          <div class="cbub" style="border-color:rgba(0,212,255,.2)"><div class="cname">PROF — Coach</div><div class="ctxt">Non Kofi ! <span class="chl">BREAK UP</span> = rompre une relation amoureuse. C est un Phrasal Verb — verbe + particule = sens completement nouveau !</div></div>
+        </div>
+        <div class="cpanel">
+          <div class="cchar">👦🏾</div>
+          <div class="cbub"><div class="cname">KOFI</div><div class="ctxt">C est comme les <span class="chl">LEGO</span> ! 🧱 Une piece seule = simple. Deux pieces colles = quelque chose de nouveau et de puissant !</div></div>
+        </div>
+        <div class="cpanel">
+          <div class="cchar">👩🏻‍🏫</div>
+          <div class="cbub" style="border-color:rgba(0,212,255,.2)"><div class="cname">PROF</div><div class="ctxt">🎯 EXACTEMENT ! BREAK seul = casser. UP seul = vers le haut. Mais BREAK+UP = rompre. La magie commence quand les deux s unissent ! ⚡</div></div>
+        </div>
+        <div class="cres">
+          <div style="font-family:Fredoka One,cursive;font-size:clamp(13px,1.8vw,18px);color:rgba(255,255,255,.5);margin-bottom:9px">La formule magique :</div>
+          <div class="formula">
+            <div class="fbox fv">VERBE</div>
+            <div class="fsign">+</div>
+            <div class="fbox fp">PARTICULE</div>
+            <div class="fsign">=</div>
+            <div class="fbox fr">NOUVEAU SENS !</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sh">🧱 La demo LEGO</div>
+      <div class="ss">Change automatiquement toutes les 4 secondes</div>
+      <div class="lego-zone">
+        <div class="lego-row">
+          <div class="brick-wrap"><div class="brick bv" id="lbv">GIVE</div><div class="blbl">Verbe</div></div>
+          <div class="lsgn">+</div>
+          <div class="brick-wrap"><div class="brick bp" id="lbp">UP</div><div class="blbl">Particule</div></div>
+          <div class="lsgn">=</div>
+          <div class="brick-wrap"><div class="brick br" id="lbr">GIVE UP</div><div class="blbl">Phrasal Verb</div></div>
+        </div>
+        <div class="lmean" id="lmean">😤 Abandonner</div>
+        <div class="ltip" id="ltip">💡 UP = fin definitive</div>
+        <div class="lnav" id="lnav"></div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="sh">🎨 Les Particules — le code secret</div>
+      <div class="ss">Chaque particule a une logique. Apprends-la et tu devines les sens !</div>
+      <div id="parts-area"></div>
+
+      <div class="sep"></div>
+      <div class="sh">⚖️ La regle Separable / Inseparable</div>
+      <div class="ss">La regle que 90% des gens ne connaissent pas !</div>
+      <div class="rule-split">
+        <div class="rbox" style="border-color:rgba(0,255,136,.42);background:rgba(0,255,136,.05)">
+          <div class="rtitle" style="color:var(--green)">✅ SEPARABLE</div>
+          <p style="font-size:11px;color:rgba(255,255,255,.45);font-weight:600;margin-bottom:9px">On peut mettre un objet entre le verbe et la particule.</p>
+          <div class="rex"><div class="ren">Turn <b style="color:var(--gold)">off</b> the TV. ✅</div><div class="rnote" style="color:var(--green)">Particule apres le verbe</div></div>
+          <div class="rex"><div class="ren">Turn the TV <b style="color:var(--gold)">off</b>. ✅</div><div class="rnote" style="color:var(--green)">Objet au milieu — aussi correct !</div></div>
+          <div class="warn"><div class="ren">Turn <b style="color:var(--gold)">off</b> <b style="color:var(--red)">it</b>. ❌</div><div class="ren">Turn <b style="color:var(--red)">it</b> <b style="color:var(--gold)">off</b>. ✅</div><div style="font-size:9px;color:var(--gold);font-weight:800;margin-top:3px">⚠️ PRONOM = TOUJOURS au milieu !</div></div>
+          <div class="rlist">turn off · put on · pick up · write down · hand in · bring up</div>
+        </div>
+        <div class="rbox" style="border-color:rgba(255,51,85,.42);background:rgba(255,51,85,.05)">
+          <div class="rtitle" style="color:var(--red)">🔒 INSEPARABLE</div>
+          <p style="font-size:11px;color:rgba(255,255,255,.45);font-weight:600;margin-bottom:9px">On ne peut PAS separer — bloc indivisible.</p>
+          <div class="rex"><div class="ren">Look <b style="color:var(--gold)">after</b> the baby. ✅</div><div class="rnote" style="color:var(--green)">Correct — bloc uni</div></div>
+          <div class="rex" style="opacity:.45;border:2px dashed rgba(255,51,85,.25)"><div class="ren">Look the baby <b style="color:var(--gold)">after</b>. ❌</div><div class="rnote" style="color:var(--red)">IMPOSSIBLE</div></div>
+          <div class="rex"><div class="ren">Look <b style="color:var(--gold)">after</b> <b style="color:var(--blue)">it</b>. ✅</div><div class="rnote" style="color:var(--green)">Pronom vient APRES la particule</div></div>
+          <div class="rlist">look after · get over · come across · go through · run into</div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="sh">🎯 Vocabulaire par theme</div>
+      <div class="ss">Tous les phrasal verbs de ton niveau</div>
+      <div id="theme-area"></div>
+    </div>
+
+    <!-- LAB -->
+    <div class="panel" id="panel-lab">
+      <div class="sh">⚗️ Laboratoire de Fusion</div>
+      <div class="ss">Clique sur un verbe + une particule pour voir la fusion atomique !</div>
+      <div class="fc-wrap">
+        <canvas id="fusionCanvas" width="180" height="180"></canvas>
+        <div class="fi" id="fusion-info"><div class="fi-wait">⚗️ Selectionne un verbe ET une particule pour lancer la fusion !</div></div>
+      </div>
+      <div class="lab-cols">
+        <div>
+          <div class="lcol-h">① CHOISIS TON VERBE</div>
+          <div class="vgrid" id="vgrid">
+            <div class="vbtn" data-v="GIVE">GIVE</div><div class="vbtn" data-v="BREAK">BREAK</div><div class="vbtn" data-v="FALL">FALL</div><div class="vbtn" data-v="GET">GET</div>
+            <div class="vbtn" data-v="SAVE">SAVE</div><div class="vbtn" data-v="GO">GO</div><div class="vbtn" data-v="PUT">PUT</div><div class="vbtn" data-v="TAKE">TAKE</div>
+            <div class="vbtn" data-v="LOOK">LOOK</div><div class="vbtn" data-v="BURN">BURN</div><div class="vbtn" data-v="MOVE">MOVE</div><div class="vbtn" data-v="COME">COME</div>
+          </div>
+        </div>
+        <div>
+          <div class="lcol-h">② CHOISIS LA PARTICULE</div>
+          <div class="pgrid" id="pgrid">
+            <div class="pbtn" data-p="UP" style="border-color:#ffd234;color:#ffd234">UP ⬆️</div>
+            <div class="pbtn" data-p="DOWN" style="border-color:#4d9fff;color:#4d9fff">DOWN ⬇️</div>
+            <div class="pbtn" data-p="OUT" style="border-color:#ff8c00;color:#ff8c00">OUT 💨</div>
+            <div class="pbtn" data-p="IN" style="border-color:#bf5fff;color:#bf5fff">IN 🔽</div>
+            <div class="pbtn" data-p="BACK" style="border-color:#00ff88;color:#00ff88">BACK 🔄</div>
+            <div class="pbtn" data-p="ON" style="border-color:#00e5cc;color:#00e5cc">ON ▶️</div>
+            <div class="pbtn" data-p="OFF" style="border-color:#ff4444;color:#ff4444">OFF 💥</div>
+            <div class="pbtn" data-p="FOR" style="border-color:#ff3355;color:#ff3355">FOR 🎯</div>
+            <div class="pbtn" data-p="OVER" style="border-color:#ff69b4;color:#ff69b4">OVER 🌊</div>
+            <div class="pbtn" data-p="THROUGH" style="border-color:#22ddaa;color:#22ddaa">THRU 🏔️</div>
+            <div class="pbtn" data-p="AFTER" style="border-color:#ffaa00;color:#ffaa00">AFTER ⏩</div>
+            <div class="pbtn" data-p="INTO" style="border-color:#aa88ff;color:#aa88ff">INTO 🔬</div>
+          </div>
+        </div>
+      
+      <div id="p3-section">
+        <div class="p3-label">③ EXTENSION (3e mot — niveaux 2 et 3)</div>
+        <div class="p3grid" id="p3grid">
+          <div class="p3btn" data-e="WITH">WITH</div>
+          <div class="p3btn" data-e="OF">OF</div>
+          <div class="p3btn" data-e="TO">TO</div>
+          <div class="p3btn" data-e="FOR">FOR</div>
+          <div class="p3btn" data-e="ON">ON</div>
+          <div class="p3btn" data-e="FROM">FROM</div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- GAMES -->
+    <div class="panel" id="panel-games">
+      <div class="sh">🎮 Les Jeux</div>
+      <div class="ss">Apprends en jouant — la methode la plus efficace !</div>
+      <div class="games-grid">
+        <div class="gcard" style="border-color:rgba(0,212,255,.42);background:rgba(0,212,255,.06)" id="game-memory">
+          <div class="gicon">🃏</div>
+          <div class="gname" style="color:var(--blue)">Cartes Magiques</div>
+          <div class="gdesc">Trouve les paires phrasal verb et signification. Entraine ta memoire !</div>
+        </div>
+        <div class="gcard" style="border-color:rgba(255,210,52,.42);background:rgba(255,210,52,.06)" id="game-fill">
+          <div class="gicon">✏️</div>
+          <div class="gname" style="color:var(--gold)">La Phrase Manquante</div>
+          <div class="gdesc">Lis la phrase et choisis le bon phrasal verb pour la completer !</div>
+        </div>
+        <div class="gcard" style="border-color:rgba(255,51,85,.42);background:rgba(255,51,85,.06)" id="game-speed">
+          <div class="gicon">⚡</div>
+          <div class="gname" style="color:var(--red)">Le Sprint</div>
+          <div class="gdesc">Vois le phrasal verb et choisis sa signification avant que le temps se termine !</div>
+        </div>
+        <div class="gcard" style="border-color:rgba(191,95,255,.42);background:rgba(191,95,255,.06)" id="game-flash">
+          <div class="gicon">🔁</div>
+          <div class="gname" style="color:var(--purple)">Les Flashcards</div>
+          <div class="gdesc">Retourne les cartes pour voir la signification. Methode de revision !</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DICT -->
+    <div class="panel" id="panel-dict">
+      <div class="sh">📖 Dictionnaire</div>
+      <div class="ss" id="d-count">Tous les phrasal verbs de ton niveau</div>
+      <div class="dctrl">
+        <input class="dsearch" id="d-search" type="text" placeholder="🔍 Chercher...">
+        <select class="dsel" id="d-part">
+          <option value="">Toutes particules</option>
+          <option value="UP">UP</option><option value="DOWN">DOWN</option><option value="OUT">OUT</option>
+          <option value="IN">IN</option><option value="BACK">BACK</option><option value="ON">ON</option>
+          <option value="OFF">OFF</option><option value="FOR">FOR</option><option value="OVER">OVER</option>
+        </select>
+        <select class="dsel" id="d-theme">
+          <option value="">Tous themes</option>
+          <option value="daily">🏡 Quotidien</option><option value="love">❤️ Amour</option>
+          <option value="money">💰 Argent</option><option value="work">💼 Travail</option>
+          <option value="emotion">😊 Emotions</option><option value="social">🤝 Social</option>
+          <option value="travel">✈️ Voyage</option><option value="family">👨‍👩‍👧 Famille</option>
+        </select>
+      </div>
+      <div class="dgrid" id="d-results"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="panel" id="panel-progress">
+      <div class="sh">🏆 Ma Progression</div>
+      <div class="ss">Continue comme ca — chaque jour compte !</div>
+      <div class="pstats">
+        <div class="pscard" style="border-color:rgba(0,212,255,.25)"><div class="psn" style="color:var(--blue)" id="p-xp">0</div><div class="psl">Points XP</div></div>
+        <div class="pscard" style="border-color:rgba(255,210,52,.25)"><div class="psn" style="color:var(--gold)" id="p-g">0</div><div class="psl">Jeux joues</div></div>
+        <div class="pscard" style="border-color:rgba(0,255,136,.25)"><div class="psn" style="color:var(--green)" id="p-c">0</div><div class="psl">Bonnes rep.</div></div>
+        <div class="pscard" style="border-color:rgba(255,51,85,.25)"><div class="psn" style="color:var(--red)" id="p-s">0</div><div class="psl">Serie</div></div>
+      </div>
+      <div>
+        <div class="lpb-lbl"><span>Niveau <span id="p-lv">1</span></span><span style="color:rgba(255,255,255,.32);font-size:13px" id="p-xpl">0 / 200 XP</span></div>
+        <div class="lpb-track"><div class="lpb-fill" id="p-lpb" style="width:0%;background:linear-gradient(90deg,var(--green),var(--blue))"></div></div>
+      </div>
+      <div class="sh" style="font-size:clamp(15px,2vw,22px);margin-bottom:11px">🏅 Mes badges</div>
+      <div class="achgrid" id="ach-grid"></div>
+    
+    <!-- COURS -->
+    <div class="panel" id="panel-cours">
+      <div class="cours-hero">
+        <div class="cours-logo">IANAH ENGLISH CENTER</div>
+        <div class="cours-title">Cours d'Anglais en Ligne</div>
+        <div class="cours-sub">Apprenez avec Coach Appolinaire · 1500+ professionnels formes · 21 pays</div>
+      </div>
+
+      <div class="cours-info">
+        <div class="cours-info-t">🎓 Comment ca marche ?</div>
+        <div class="cours-info-d">
+          Sessions en direct via <b style="color:var(--blue)">Google Meet</b> et <b style="color:var(--green)">WhatsApp</b><br>
+          Groupes de 2 a 4 etudiants · Focus sur la conversation orale<br>
+          Pratique intensive : tu parles 70% du temps !
+        </div>
+      </div>
+
+      <div class="sh" style="margin-bottom:14px">📦 Nos Formations</div>
+      <div class="cours-cards">
+
+        <div class="cours-card" style="border-color:rgba(0,255,136,.45);background:rgba(0,255,136,.06)">
+          <div class="cc-badge" style="border-color:var(--lv1);color:var(--lv1)">DEBUTANT A1-A2</div>
+          <div class="cc-name" style="color:var(--lv1)">Pack Fondations</div>
+          <div class="cc-desc">Pour ceux qui partent de zero. On construit des bases solides de communication en anglais.</div>
+          <div class="cc-price" style="color:var(--lv1)">25€ <span style="font-size:18px;opacity:.6">/ mois</span></div>
+          <div class="cc-freq">≈ 15 000 XAF · 4 sessions/mois</div>
+          <div class="cc-features">
+            <div class="cc-feat">✅ 4 sessions de 60 min/mois</div>
+            <div class="cc-feat">✅ Vocabulaire essentiel</div>
+            <div class="cc-feat">✅ Phrasal verbs debutant</div>
+            <div class="cc-feat">✅ Support WhatsApp inclus</div>
+          </div>
+        </div>
+
+        <div class="cours-card" style="border-color:rgba(255,210,52,.55);background:rgba(255,210,52,.07);box-shadow:0 0 35px rgba(255,210,52,.1)">
+          <div class="cours-pop">POPULAIRE</div>
+          <div class="cc-badge" style="border-color:var(--lv2);color:var(--lv2)">INTERMEDIAIRE B1-B2</div>
+          <div class="cc-name" style="color:var(--lv2)">Pack Express</div>
+          <div class="cc-desc">Pour progresser rapidement. Parle anglais avec confiance dans toutes les situations.</div>
+          <div class="cc-price" style="color:var(--lv2)">35€ <span style="font-size:18px;opacity:.6">/ mois</span></div>
+          <div class="cc-freq">≈ 23 000 XAF · 8 sessions/mois</div>
+          <div class="cc-features">
+            <div class="cc-feat">✅ 8 sessions de 60 min/mois</div>
+            <div class="cc-feat">✅ 100+ phrasal verbs cles</div>
+            <div class="cc-feat">✅ Simulations professionnelles</div>
+            <div class="cc-feat">✅ Correction personnalisee</div>
+            <div class="cc-feat">✅ Acces aux ressources IANAH</div>
+          </div>
+        </div>
+
+        <div class="cours-card" style="border-color:rgba(255,51,85,.45);background:rgba(255,51,85,.06)">
+          <div class="cc-badge" style="border-color:var(--lv3);color:var(--lv3)">AVANCE C1-C2</div>
+          <div class="cc-name" style="color:var(--lv3)">Pack Elite</div>
+          <div class="cc-desc">Pour atteindre le niveau natif. Expressions idiomatiques, accents, debats en anglais.</div>
+          <div class="cc-price" style="color:var(--lv3)">50€ <span style="font-size:18px;opacity:.6">/ mois</span></div>
+          <div class="cc-freq">≈ 33 000 XAF · 8 sessions/mois</div>
+          <div class="cc-features">
+            <div class="cc-feat">✅ 8 sessions intensives/mois</div>
+            <div class="cc-feat">✅ Phrasal verbs avances</div>
+            <div class="cc-feat">✅ Debats et presentations</div>
+            <div class="cc-feat">✅ Coaching individuel</div>
+            <div class="cc-feat">✅ Preparation entretiens pro</div>
+          </div>
+        </div>
+
+        <div class="cours-card" style="border-color:rgba(191,95,255,.45);background:rgba(191,95,255,.06)">
+          <div class="cc-badge" style="border-color:var(--purple);color:var(--purple)">SUR MESURE</div>
+          <div class="cc-name" style="color:var(--purple)">1-sur-1 Premium</div>
+          <div class="cc-desc">Coaching individuel intensif. Programme adapte 100% a tes besoins et objectifs.</div>
+          <div class="cc-price" style="color:var(--purple)">75€ <span style="font-size:18px;opacity:.6">/ mois</span></div>
+          <div class="cc-freq">≈ 49 000 XAF · 4 sessions privees</div>
+          <div class="cc-features">
+            <div class="cc-feat">✅ 4 sessions 1-sur-1 de 90 min</div>
+            <div class="cc-feat">✅ Programme 100% personnalise</div>
+            <div class="cc-feat">✅ Tous les niveaux acceptes</div>
+            <div class="cc-feat">✅ Disponibilite WhatsApp illimitee</div>
+            <div class="cc-feat">✅ Certificat de completion</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-section">
+        <div class="contact-title">📲 Prêt a commencer ?</div>
+        <div class="contact-sub">Contacte-nous maintenant pour un cours d essai GRATUIT de 30 minutes !</div>
+        <div class="contact-btns">
+          <a href="https://wa.me/237672009794?text=Bonjour%20Coach%20Appolinaire%2C%20je%20suis%20interesse%20par%20les%20cours%20IANAH%20!" class="cbtn-wa" target="_blank">
+            📱 WhatsApp : +237 672 009 794
+          </a>
+          <a href="mailto:ianahenglish@gmail.com?subject=Demande%20de%20cours%20IANAH&body=Bonjour%20Coach%20Appolinaire%2C%20je%20suis%20interesse%20par%20vos%20cours%20d%27anglais%20en%20ligne." class="cbtn-em" target="_blank">
+            ✉️ ianahenglish@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="cours-info" style="background:rgba(255,51,85,.06);border-color:rgba(255,51,85,.2)">
+        <div class="cours-info-t" style="color:var(--red)">🔥 Offre de bienvenue</div>
+        <div class="cours-info-d">
+          Premier mois a <b style="color:var(--gold)">-20% de reduction</b> pour tout nouveau etudiant !<br>
+          Contactez-nous avec le code <b style="color:var(--gold)">IANAH2025</b> pour en beneficier.
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</div>
+
+<!-- GAME OVERLAY -->
+<div class="overlay hidden" id="overlay">
+  <div class="ovh">
+    <div class="ovtitle" id="ov-title"></div>
+    <div class="ovscore" id="ov-score"></div>
+    <button class="ovclose" id="ov-close">✕</button>
+  </div>
+  <div class="ovbody" id="ov-body"></div>
+</div>
+
+<div id="toast-el" style="display:none"></div>
+<script>
+const PV=[{"pv": "WAKE UP", "v": "WAKE", "p": "UP", "m": "Se reveiller", "e": "I wake up at 6am every day.", "f": "Je me reveille a 6h.", "t": "daily", "l": 1, "em": "⏰", "tip": "UP = vers le haut (le corps se leve)"}, {"pv": "GET UP", "v": "GET", "p": "UP", "m": "Se lever du lit", "e": "Come on, get up! It is late!", "f": "Leve-toi, il est tard !", "t": "daily", "l": 1, "em": "🛏️", "tip": "Le corps monte vers le haut"}, {"pv": "SIT DOWN", "v": "SIT", "p": "DOWN", "m": "S asseoir", "e": "Please sit down and relax.", "f": "Asseyez-vous.", "t": "daily", "l": 1, "em": "🪑", "tip": "DOWN = vers le bas"}, {"pv": "STAND UP", "v": "STAND", "p": "UP", "m": "Se lever debout", "e": "Stand up when the teacher enters!", "f": "Levez-vous quand le prof entre !", "t": "daily", "l": 1, "em": "🙋", "tip": "UP = monter debout"}, {"pv": "COME IN", "v": "COME", "p": "IN", "m": "Entrer", "e": "Please come in, the door is open.", "f": "Entrez, la porte est ouverte.", "t": "daily", "l": 1, "em": "🚪", "tip": "IN = vers l interieur"}, {"pv": "GO OUT", "v": "GO", "p": "OUT", "m": "Sortir", "e": "Let us go out tonight!", "f": "Sortons ce soir !", "t": "daily", "l": 1, "em": "🌙", "tip": "OUT = vers l exterieur"}, {"pv": "PUT ON", "v": "PUT", "p": "ON", "m": "Mettre des vetements", "e": "Put on your jacket, it is cold!", "f": "Mets ta veste, il fait froid !", "t": "daily", "l": 1, "em": "🧥", "tip": "ON = sur le corps"}, {"pv": "TAKE OFF", "v": "TAKE", "p": "OFF", "m": "Enlever / Decoller", "e": "Take off your shoes at the door.", "f": "Enleve tes chaussures.", "t": "daily", "l": 1, "em": "👟", "tip": "OFF = enlever de soi"}, {"pv": "TURN ON", "v": "TURN", "p": "ON", "m": "Allumer", "e": "Turn on the light please.", "f": "Allume la lumiere.", "t": "daily", "l": 1, "em": "💡", "tip": "ON = activer"}, {"pv": "TURN OFF", "v": "TURN", "p": "OFF", "m": "Eteindre", "e": "Turn off the TV before bed.", "f": "Eteins la tele avant de dormir.", "t": "daily", "l": 1, "em": "📺", "tip": "OFF = desactiver"}, {"pv": "PICK UP", "v": "PICK", "p": "UP", "m": "Ramasser", "e": "Pick up your toys from the floor!", "f": "Ramasse tes jouets par terre !", "t": "daily", "l": 1, "em": "🧸", "tip": "UP = saisir vers le haut"}, {"pv": "PUT DOWN", "v": "PUT", "p": "DOWN", "m": "Poser quelque chose", "e": "Put down that heavy box!", "f": "Pose cette lourde boite !", "t": "daily", "l": 1, "em": "📦", "tip": "DOWN = poser vers le bas"}, {"pv": "LOOK UP", "v": "LOOK", "p": "UP", "m": "Chercher dans un dictionnaire", "e": "Look up the word in your dictionary.", "f": "Cherche le mot dans le dictionnaire.", "t": "daily", "l": 1, "em": "📖", "tip": "UP = regarder vers le haut"}, {"pv": "SLOW DOWN", "v": "SLOW", "p": "DOWN", "m": "Ralentir", "e": "Slow down, you are driving too fast!", "f": "Ralentis, tu roules trop vite !", "t": "daily", "l": 1, "em": "🐢", "tip": "DOWN = diminuer la vitesse"}, {"pv": "HURRY UP", "v": "HURRY", "p": "UP", "m": "Se depecher", "e": "Hurry up, we are going to be late!", "f": "Depeche-toi, on va etre en retard !", "t": "daily", "l": 1, "em": "🏃", "tip": "UP = accelerer"}, {"pv": "CLEAN UP", "v": "CLEAN", "p": "UP", "m": "Nettoyer completement", "e": "Clean up your room before dinner.", "f": "Range ta chambre avant le diner.", "t": "daily", "l": 1, "em": "🧹", "tip": "UP = completion totale"}, {"pv": "GROW UP", "v": "GROW", "p": "UP", "m": "Grandir", "e": "He grew up in Cameroon.", "f": "Il a grandi au Cameroun.", "t": "daily", "l": 1, "em": "👶", "tip": "UP = croissance vers le haut"}, {"pv": "FIND OUT", "v": "FIND", "p": "OUT", "m": "Decouvrir une information", "e": "I just found out she is pregnant!", "f": "Je viens d apprendre la nouvelle !", "t": "daily", "l": 1, "em": "🔍", "tip": "OUT = reveler ce qui etait cache"}, {"pv": "EAT OUT", "v": "EAT", "p": "OUT", "m": "Manger au restaurant", "e": "Let us eat out tonight!", "f": "Mangeons au restaurant ce soir !", "t": "daily", "l": 1, "em": "🍽️", "tip": "OUT = a l exterieur de chez soi"}, {"pv": "CALL BACK", "v": "CALL", "p": "BACK", "m": "Rappeler au telephone", "e": "I will call you back in 5 minutes.", "f": "Je te rappelle dans 5 minutes.", "t": "daily", "l": 1, "em": "📞", "tip": "BACK = en retour"}, {"pv": "COME BACK", "v": "COME", "p": "BACK", "m": "Revenir", "e": "Come back home before 10pm.", "f": "Reviens a la maison avant 22h.", "t": "daily", "l": 1, "em": "🏠", "tip": "BACK = retour"}, {"pv": "LOOK OUT", "v": "LOOK", "p": "OUT", "m": "Faire attention ! Danger !", "e": "Look out! There is a car coming!", "f": "Attention ! Une voiture arrive !", "t": "daily", "l": 1, "em": "⚠️", "tip": "OUT = regarder vers l exterieur"}, {"pv": "WRITE DOWN", "v": "WRITE", "p": "DOWN", "m": "Noter par ecrit", "e": "Write down these important words.", "f": "Note ces mots importants.", "t": "daily", "l": 1, "em": "✏️", "tip": "DOWN = mettre sur papier"}, {"pv": "WORK OUT", "v": "WORK", "p": "OUT", "m": "Faire du sport", "e": "She works out every morning.", "f": "Elle fait du sport chaque matin.", "t": "daily", "l": 1, "em": "💪", "tip": "OUT = jusqu a la completion"}, {"pv": "RUN OUT OF", "v": "RUN", "p": "OUT", "m": "Etre a court de", "e": "We ran out of sugar. Go buy some!", "f": "On n a plus de sucre !", "t": "daily", "l": 1, "em": "🚨", "tip": "OUT = les stocks s epuisent"}, {"pv": "CHECK IN", "v": "CHECK", "p": "IN", "m": "S enregistrer a l hotel", "e": "We need to check in before 3pm.", "f": "On doit s enregistrer avant 15h.", "t": "travel", "l": 1, "em": "🏨", "tip": "IN = entrer officiellement"}, {"pv": "SWITCH ON", "v": "SWITCH", "p": "ON", "m": "Allumer un appareil", "e": "Switch on the air conditioning.", "f": "Allume la climatisation.", "t": "daily", "l": 1, "em": "🔌", "tip": "ON = activer"}, {"pv": "SWITCH OFF", "v": "SWITCH", "p": "OFF", "m": "Eteindre un appareil", "e": "Switch off your phone in the cinema.", "f": "Eteins ton telephone au cinema.", "t": "daily", "l": 1, "em": "📵", "tip": "OFF = couper"}, {"pv": "GIVE BACK", "v": "GIVE", "p": "BACK", "m": "Rendre ce qu on a emprunte", "e": "Give back my pen when you are done.", "f": "Rends-moi mon stylo.", "t": "daily", "l": 1, "em": "↩️", "tip": "BACK = donner en retour"}, {"pv": "GO BACK", "v": "GO", "p": "BACK", "m": "Retourner", "e": "Let us go back to the beginning.", "f": "Retournons au debut.", "t": "daily", "l": 1, "em": "🔙", "tip": "BACK = aller en arriere"}, {"pv": "FALL FOR", "v": "FALL", "p": "FOR", "m": "Tomber amoureux de", "e": "I fell for her the moment we met.", "f": "Je suis tombe amoureux d elle.", "t": "love", "l": 2, "em": "❤️", "tip": "FOR = en direction de"}, {"pv": "ASK OUT", "v": "ASK", "p": "OUT", "m": "Inviter a sortir", "e": "He finally asked her out after 3 months.", "f": "Il l a enfin invitee a sortir.", "t": "love", "l": 2, "em": "🌹", "tip": "OUT = sortir ensemble"}, {"pv": "BREAK UP", "v": "BREAK", "p": "UP", "m": "Rompre une relation", "e": "They broke up after 5 years together.", "f": "Ils ont rompu apres 5 ans.", "t": "love", "l": 2, "em": "💔", "tip": "UP = briser en morceaux"}, {"pv": "MAKE UP", "v": "MAKE", "p": "UP", "m": "Se reconcilier", "e": "They always fight but always make up.", "f": "Ils se disputent mais se reconcilient.", "t": "love", "l": 2, "em": "🕊️", "tip": "UP = reconstruire"}, {"pv": "GET OVER", "v": "GET", "p": "OVER", "m": "Se remettre de quelque chose", "e": "It took 2 years to get over the breakup.", "f": "Il m a fallu 2 ans pour m en remettre.", "t": "love", "l": 2, "em": "🌅", "tip": "OVER = passer au-dessus"}, {"pv": "STAND BY", "v": "STAND", "p": "BY", "m": "Rester aux cotes de quelqu un", "e": "She stood by him through bankruptcy.", "f": "Elle est restee a ses cotes.", "t": "love", "l": 2, "em": "🛡️", "tip": "BY = a cote de"}, {"pv": "SAVE UP", "v": "SAVE", "p": "UP", "m": "Economiser progressivement", "e": "We saved up for 2 years for our wedding.", "f": "On a economise 2 ans pour notre mariage.", "t": "money", "l": 2, "em": "💰", "tip": "UP = accumulation"}, {"pv": "PAY OFF", "v": "PAY", "p": "OFF", "m": "Porter ses fruits", "e": "Hard work always pays off.", "f": "Le travail acharne porte toujours ses fruits.", "t": "money", "l": 2, "em": "✅", "tip": "OFF = reussir completement"}, {"pv": "SPLASH OUT", "v": "SPLASH", "p": "OUT", "m": "Depenser sans compter", "e": "He splashed out on a diamond ring.", "f": "Il a depense sans compter.", "t": "money", "l": 2, "em": "💸", "tip": "OUT = jeter l argent"}, {"pv": "TAKE ON", "v": "TAKE", "p": "ON", "m": "Accepter une tache", "e": "Do not take on more than you can handle.", "f": "Ne prends pas plus que tu ne peux gerer.", "t": "work", "l": 2, "em": "💼", "tip": "ON = accepter sur soi"}, {"pv": "MOVE UP", "v": "MOVE", "p": "UP", "m": "Etre promu", "e": "She moved up to manager in just 6 months.", "f": "Elle a ete promue manager en 6 mois.", "t": "work", "l": 2, "em": "📈", "tip": "UP = monter dans la hierarchie"}, {"pv": "BURN OUT", "v": "BURN", "p": "OUT", "m": "Faire un burnout", "e": "He burned out after 16-hour days for a year.", "f": "Il a fait un burnout apres des journees de 16h.", "t": "work", "l": 2, "em": "😵", "tip": "OUT = epuise jusqu au vide"}, {"pv": "CATCH UP", "v": "CATCH", "p": "UP", "m": "Rattraper son retard", "e": "I need to catch up on my studies this weekend.", "f": "Je dois rattraper mon retard ce week-end.", "t": "work", "l": 2, "em": "🏃‍♂️", "tip": "UP = rattraper"}, {"pv": "FALL BEHIND", "v": "FALL", "p": "BEHIND", "m": "Prendre du retard", "e": "He fell behind in his loan payments.", "f": "Il a pris du retard dans ses remboursements.", "t": "work", "l": 2, "em": "🐌", "tip": "BEHIND = tomber derriere"}, {"pv": "CHEER UP", "v": "CHEER", "p": "UP", "m": "Redonner le moral", "e": "She always cheers me up when I am sad.", "f": "Elle me remonte le moral quand je suis triste.", "t": "emotion", "l": 2, "em": "😄", "tip": "UP = elever l humeur"}, {"pv": "BREAK DOWN", "v": "BREAK", "p": "DOWN", "m": "Craquer emotionnellement", "e": "She broke down crying when she heard the news.", "f": "Elle a craque en pleurant.", "t": "emotion", "l": 2, "em": "😢", "tip": "DOWN = s effondrer"}, {"pv": "BOTTLE UP", "v": "BOTTLE", "p": "UP", "m": "Refouler ses emotions", "e": "Stop bottling up your feelings, talk to someone!", "f": "Arrete de refouler tes emotions !", "t": "emotion", "l": 2, "em": "🍶", "tip": "UP = garder enferme"}, {"pv": "LIGHT UP", "v": "LIGHT", "p": "UP", "m": "S illuminer de bonheur", "e": "Her face lit up when he proposed.", "f": "Son visage s est illumine.", "t": "emotion", "l": 2, "em": "✨", "tip": "UP = s allumer de joie"}, {"pv": "LASH OUT", "v": "LASH", "p": "OUT", "m": "Exploser de colere", "e": "He lashed out at everyone after losing.", "f": "Il s est enerve contre tout le monde.", "t": "emotion", "l": 2, "em": "💥", "tip": "OUT = la colere sort"}, {"pv": "GO THROUGH", "v": "GO", "p": "THROUGH", "m": "Traverser une epreuve", "e": "She is going through a very difficult divorce.", "f": "Elle traverse un divorce tres difficile.", "t": "emotion", "l": 2, "em": "🏔️", "tip": "THROUGH = traverser"}, {"pv": "GET THROUGH", "v": "GET", "p": "THROUGH", "m": "S en sortir", "e": "Prayer got me through the hardest times.", "f": "La priere m a aide a traverser les moments durs.", "t": "emotion", "l": 2, "em": "🙏", "tip": "THROUGH = passer a travers"}, {"pv": "LOOK FORWARD TO", "v": "LOOK", "p": "FORWARD", "m": "Attendre avec impatience", "e": "I am looking forward to your visit!", "f": "J attends votre visite avec impatience !", "t": "emotion", "l": 2, "em": "🤩", "tip": "FORWARD = vers l avant avec joie"}, {"pv": "SET OFF", "v": "SET", "p": "OFF", "m": "Partir en voyage", "e": "We set off for Paris at dawn.", "f": "Nous sommes partis pour Paris a l aube.", "t": "travel", "l": 2, "em": "🌅", "tip": "OFF = declencher le depart"}, {"pv": "CHECK OUT", "v": "CHECK", "p": "OUT", "m": "Regarder / Explorer", "e": "Check out this amazing restaurant!", "f": "Regarde ce restaurant incroyable !", "t": "travel", "l": 2, "em": "🔎", "tip": "OUT = verifier"}, {"pv": "GET ALONG", "v": "GET", "p": "ALONG", "m": "Bien s entendre avec", "e": "She gets along with everyone at work.", "f": "Elle s entend bien avec tout le monde.", "t": "social", "l": 2, "em": "🤝", "tip": "ALONG = avancer ensemble"}, {"pv": "HANG OUT", "v": "HANG", "p": "OUT", "m": "Trainer avec des amis", "e": "We used to hang out every weekend.", "f": "On trainait ensemble chaque week-end.", "t": "social", "l": 2, "em": "👫", "tip": "OUT = rester dehors a se detendre"}, {"pv": "BRING UP", "v": "BRING", "p": "UP", "m": "Mentionner un sujet", "e": "Do not bring up politics at dinner!", "f": "Ne parle pas de politique au diner !", "t": "social", "l": 2, "em": "💬", "tip": "UP = amener a la surface"}, {"pv": "REACH OUT", "v": "REACH", "p": "OUT", "m": "Contacter quelqu un", "e": "Reach out if you need help, I am here.", "f": "Contacte-moi si tu as besoin d aide.", "t": "social", "l": 2, "em": "🤲", "tip": "OUT = tendre la main"}, {"pv": "FOLLOW UP", "v": "FOLLOW", "p": "UP", "m": "Faire un suivi", "e": "I will follow up with you after the meeting.", "f": "Je ferai un suivi apres la reunion.", "t": "work", "l": 2, "em": "📧", "tip": "UP = confirmer"}, {"pv": "START UP", "v": "START", "p": "UP", "m": "Lancer une entreprise", "e": "She started up her coaching business at 22.", "f": "Elle a lance son entreprise a 22 ans.", "t": "money", "l": 2, "em": "🚀", "tip": "UP = demarrer vers le haut"}, {"pv": "HAND IN", "v": "HAND", "p": "IN", "m": "Remettre un document", "e": "Hand in your homework before Friday.", "f": "Remets tes devoirs avant vendredi.", "t": "work", "l": 2, "em": "📝", "tip": "IN = dans les mains de"}, {"pv": "STEP DOWN", "v": "STEP", "p": "DOWN", "m": "Demissionner", "e": "The CEO stepped down after the scandal.", "f": "Le PDG a demissionne apres le scandale.", "t": "work", "l": 2, "em": "⬇️", "tip": "DOWN = descendre d un poste"}, {"pv": "TAKE AFTER", "v": "TAKE", "p": "AFTER", "m": "Ressembler a un parent", "e": "She takes after her mother, same eyes.", "f": "Elle ressemble a sa mere.", "t": "family", "l": 3, "em": "👨‍👩‍👧", "tip": "AFTER = prendre les traits de"}, {"pv": "LOOK INTO", "v": "LOOK", "p": "INTO", "m": "Enqueter sur quelque chose", "e": "The police are looking into the case.", "f": "La police enquete sur l affaire.", "t": "work", "l": 3, "em": "🔬", "tip": "INTO = regarder profondement"}, {"pv": "GET AWAY WITH", "v": "GET", "p": "AWAY", "m": "S en tirer sans punition", "e": "You will not get away with this!", "f": "Tu ne t en tireras pas comme ca !", "t": "social", "l": 3, "em": "😏", "tip": "AWAY = s echapper"}, {"pv": "PUT UP WITH", "v": "PUT", "p": "UP", "m": "Tolerer quelque chose", "e": "I cannot put up with this noise anymore.", "f": "Je ne peux plus supporter ce bruit.", "t": "emotion", "l": 3, "em": "😤", "tip": "UP WITH = endurer"}, {"pv": "COME ACROSS", "v": "COME", "p": "ACROSS", "m": "Tomber par hasard sur", "e": "I came across an old photo of you.", "f": "Je suis tombe par hasard sur une vieille photo.", "t": "daily", "l": 3, "em": "🎲", "tip": "ACROSS = traverser par hasard"}, {"pv": "CARRY OUT", "v": "CARRY", "p": "OUT", "m": "Executer un plan", "e": "The team carried out the plan perfectly.", "f": "L equipe a execute le plan parfaitement.", "t": "work", "l": 3, "em": "✔️", "tip": "OUT = mener jusqu a la completion"}, {"pv": "CALL OFF", "v": "CALL", "p": "OFF", "m": "Annuler", "e": "The match was called off due to rain.", "f": "Le match a ete annule a cause de la pluie.", "t": "work", "l": 3, "em": "❌", "tip": "OFF = mettre fin"}, {"pv": "STAND UP FOR", "v": "STAND", "p": "UP", "m": "Defendre une cause", "e": "Always stand up for what you believe in.", "f": "Defends toujours ce en quoi tu crois.", "t": "social", "l": 3, "em": "🦁", "tip": "UP FOR = se lever pour defendre"}, {"pv": "GET RID OF", "v": "GET", "p": "RID", "m": "Se debarrasser de", "e": "Get rid of toxic relationships now.", "f": "Debarrasse-toi des relations toxiques.", "t": "emotion", "l": 3, "em": "🗑️", "tip": "RID OF = eliminer definitvement"}, {"pv": "TAKE OVER", "v": "TAKE", "p": "OVER", "m": "Prendre le controle", "e": "She took over the company at just 30.", "f": "Elle a pris le controle de l entreprise a 30 ans.", "t": "money", "l": 3, "em": "🏢", "tip": "OVER = dominer"}, {"pv": "CHIP IN", "v": "CHIP", "p": "IN", "m": "Contribuer financierement", "e": "Everyone chipped in for the gift.", "f": "Tout le monde a contribue pour le cadeau.", "t": "money", "l": 3, "em": "🤝", "tip": "IN = mettre sa part"}, {"pv": "IRON OUT", "v": "IRON", "p": "OUT", "m": "Resoudre les problemes", "e": "Let us iron out these differences first.", "f": "Resolvons ces differences d abord.", "t": "work", "l": 3, "em": "🔧", "tip": "OUT = eliminer les plis"}, {"pv": "LIVE UP TO", "v": "LIVE", "p": "UP", "m": "Etre a la hauteur de", "e": "He struggled to live up to expectations.", "f": "Il a eu du mal a etre a la hauteur.", "t": "emotion", "l": 3, "em": "🏆", "tip": "UP TO = etre au niveau de"}, {"pv": "MAKE UP FOR", "v": "MAKE", "p": "UP", "m": "Compenser", "e": "I will work harder to make up for lost time.", "f": "Je travaillerai plus dur pour rattraper.", "t": "emotion", "l": 3, "em": "⚖️", "tip": "UP FOR = compenser"}, {"pv": "KNUCKLE DOWN", "v": "KNUCKLE", "p": "DOWN", "m": "Se mettre au travail serieusement", "e": "It is time to knuckle down and study.", "f": "Il est temps de se mettre serieusement au travail.", "t": "work", "l": 3, "em": "✊", "tip": "DOWN = serieux"}, {"pv": "SNAP OUT OF IT", "v": "SNAP", "p": "OUT", "m": "Se ressaisir", "e": "Snap out of it, your future depends on you!", "f": "Ressaisis-toi, ton avenir depend de toi !", "t": "emotion", "l": 3, "em": "👊", "tip": "OUT = sortir brusquement"}, {"pv": "NARROW DOWN", "v": "NARROW", "p": "DOWN", "m": "Reduire les options", "e": "We narrowed down the candidates to 3.", "f": "On a reduit les candidats a 3.", "t": "work", "l": 3, "em": "🎯", "tip": "DOWN = affiner"}, {"pv": "BACK DOWN", "v": "BACK", "p": "DOWN", "m": "Reculer", "e": "He refused to back down despite the pressure.", "f": "Il a refuse de reculer malgre la pression.", "t": "social", "l": 3, "em": "🏳️", "tip": "BACK DOWN = abandonner sa position"}, {"pv": "PAY BACK", "v": "PAY", "p": "BACK", "m": "Rembourser", "e": "I promise I will pay you back every cent.", "f": "Je promets que je te rembourserai.", "t": "money", "l": 3, "em": "💸", "tip": "BACK = en retour"}];
+const FDB={"GIVE+UP": {"m": "Abandonner / Renoncer", "e": "Never give up on your dreams!", "tip": "UP = fin definitive"}, "GIVE+OUT": {"m": "Distribuer / S epuiser", "e": "She gave out free samples.", "tip": "OUT = vers l exterieur"}, "GIVE+BACK": {"m": "Rendre ce qu on a pris", "e": "Give back my pen!", "tip": "BACK = retour"}, "GIVE+IN": {"m": "Ceder / Se rendre", "e": "Never give in to pressure.", "tip": "IN = entrer dans la defaite"}, "BREAK+UP": {"m": "Rompre une relation", "e": "They broke up after 5 years.", "tip": "UP = separation en morceaux"}, "BREAK+DOWN": {"m": "Tomber en panne / Craquer", "e": "Her car broke down on the road.", "tip": "DOWN = effondrement"}, "BREAK+OUT": {"m": "S evader / Eclater soudainement", "e": "Fire broke out suddenly.", "tip": "OUT = sortir brusquement"}, "BREAK+THROUGH": {"m": "Faire une percee", "e": "She finally broke through in her career.", "tip": "THROUGH = traverser un obstacle"}, "FALL+FOR": {"m": "Tomber amoureux de", "e": "I fell for her immediately.", "tip": "FOR = en direction de"}, "FALL+OUT": {"m": "Se disputer", "e": "They fell out over money.", "tip": "OUT = sortir de la relation"}, "FALL+BACK": {"m": "Se rabattre sur un plan B", "e": "What can you fall back on?", "tip": "BACK = plan de secours"}, "FALL+APART": {"m": "S effondrer", "e": "Without her everything fell apart.", "tip": "APART = se separer"}, "GET+OVER": {"m": "Se remettre de quelque chose", "e": "It took 2 years to get over it.", "tip": "OVER = passer au-dessus"}, "GET+THROUGH": {"m": "Traverser une epreuve", "e": "Faith got me through hard times.", "tip": "THROUGH = traverser"}, "GET+ALONG": {"m": "Bien s entendre avec", "e": "They get along very well.", "tip": "ALONG = avancer cote a cote"}, "GET+UP": {"m": "Se lever du lit", "e": "I get up at 6am every day.", "tip": "UP = monter"}, "GET+BACK": {"m": "Revenir / Recuperer", "e": "I want to get my money back!", "tip": "BACK = retour"}, "GET+OUT": {"m": "Sortir / S echapper", "e": "Get out of your comfort zone!", "tip": "OUT = vers l exterieur"}, "SAVE+UP": {"m": "Economiser progressivement", "e": "Save up for your dream.", "tip": "UP = accumulation"}, "GO+OUT": {"m": "Sortir", "e": "The light went out.", "tip": "OUT = vers l exterieur"}, "GO+BACK": {"m": "Retourner", "e": "We can not go back now.", "tip": "BACK = vers le passe"}, "GO+ON": {"m": "Continuer / Se passer", "e": "What is going on here?", "tip": "ON = continuation"}, "GO+UP": {"m": "Monter / Augmenter", "e": "Prices go up every year.", "tip": "UP = vers le haut"}, "GO+THROUGH": {"m": "Traverser une epreuve", "e": "She is going through a divorce.", "tip": "THROUGH = traverser"}, "PUT+ON": {"m": "Mettre des vetements / Allumer", "e": "Put on your jacket!", "tip": "ON = sur soi"}, "PUT+OFF": {"m": "Reporter / Decourager", "e": "Stop putting off your dreams!", "tip": "OFF = eloigner"}, "PUT+DOWN": {"m": "Poser / Humilier", "e": "Put down that box!", "tip": "DOWN = vers le bas"}, "TAKE+OFF": {"m": "Decoller / Exploser en succes", "e": "His career really took off!", "tip": "OFF = depart soudain"}, "TAKE+ON": {"m": "Accepter / Embaucher", "e": "Do not take on too much.", "tip": "ON = accepter sur soi"}, "TAKE+OVER": {"m": "Prendre le controle", "e": "She took over the company.", "tip": "OVER = dominer"}, "TAKE+BACK": {"m": "Reprendre / Retirer ses mots", "e": "Take back what you said!", "tip": "BACK = retour"}, "LOOK+UP": {"m": "Chercher dans un dictionnaire", "e": "Look up the word!", "tip": "UP = vers le haut dans un livre"}, "LOOK+OUT": {"m": "Faire attention ! Danger !", "e": "Look out! A car is coming!", "tip": "OUT = vers l exterieur"}, "LOOK+INTO": {"m": "Enqueter sur", "e": "Police are looking into it.", "tip": "INTO = profondement dans"}, "LOOK+AFTER": {"m": "S occuper de / Prendre soin", "e": "Look after your children.", "tip": "AFTER = derriere soi"}, "LOOK+FORWARD": {"m": "Attendre avec impatience", "e": "I am looking forward to it!", "tip": "FORWARD = vers l avant"}, "BURN+OUT": {"m": "Faire un burnout", "e": "He burned out completely.", "tip": "OUT = vide total"}, "BURN+DOWN": {"m": "Bruler jusqu aux cendres", "e": "The building burned down.", "tip": "DOWN = vers le neant"}, "MOVE+ON": {"m": "Passer a autre chose", "e": "You have to move on.", "tip": "ON = continuer"}, "MOVE+UP": {"m": "Etre promu", "e": "She moved up to CEO.", "tip": "UP = monter"}, "COME+BACK": {"m": "Revenir / Faire un comeback", "e": "Champions always come back.", "tip": "BACK = retour plus fort"}, "COME+OUT": {"m": "Sortir / Etre revele", "e": "The truth always comes out.", "tip": "OUT = grand jour"}, "COME+IN": {"m": "Entrer", "e": "Please come in!", "tip": "IN = vers l interieur"}, "COME+THROUGH": {"m": "S en sortir", "e": "He always comes through.", "tip": "THROUGH = traverser"}};
+const LEGO=[{"v": "GIVE", "p": "UP", "r": "GIVE UP", "m": "Abandonner", "em": "😤", "tip": "UP = fin definitive"}, {"v": "BREAK", "p": "UP", "r": "BREAK UP", "m": "Rompre", "em": "💔", "tip": "UP = briser en morceaux"}, {"v": "SAVE", "p": "UP", "r": "SAVE UP", "m": "Economiser", "em": "💰", "tip": "UP = accumulation"}, {"v": "CALM", "p": "DOWN", "r": "CALM DOWN", "m": "Se calmer", "em": "😌", "tip": "DOWN = l energie baisse"}, {"v": "BURN", "p": "OUT", "r": "BURN OUT", "m": "S epuiser", "em": "😵", "tip": "OUT = completement vide"}, {"v": "COME", "p": "IN", "r": "COME IN", "m": "Entrer", "em": "🚪", "tip": "IN = vers l interieur"}, {"v": "CALL", "p": "BACK", "r": "CALL BACK", "m": "Rappeler", "em": "📞", "tip": "BACK = en retour"}, {"v": "GO", "p": "ON", "r": "GO ON", "m": "Continuer", "em": "▶️", "tip": "ON = ne pas s arreter"}, {"v": "FALL", "p": "FOR", "r": "FALL FOR", "m": "Tomber amoureux", "em": "❤️", "tip": "FOR = vers quelqu un"}, {"v": "GET", "p": "OVER", "r": "GET OVER", "m": "Se remettre de", "em": "🌅", "tip": "OVER = passer au-dessus"}];
+
+var THREE_PV=[{"pv": "GET AWAY WITH", "v": "GET", "p1": "AWAY", "p2": "WITH", "m": "S en tirer sans punition", "e": "You will not get away with lying!", "f": "Tu ne t en tireras pas en mentant !", "t": "social", "l": 2, "em": "😏", "tip": "AWAY WITH = s echapper sans consequences"}, {"pv": "LOOK FORWARD TO", "v": "LOOK", "p1": "FORWARD", "p2": "TO", "m": "Attendre avec impatience", "e": "I am looking forward to seeing you!", "f": "J attends avec impatience de te voir !", "t": "emotion", "l": 2, "em": "🤩", "tip": "FORWARD TO = regarder vers l avant avec joie"}, {"pv": "GET ALONG WITH", "v": "GET", "p1": "ALONG", "p2": "WITH", "m": "Bien s entendre avec", "e": "She gets along with everyone at work.", "f": "Elle s entend bien avec tout le monde.", "t": "social", "l": 2, "em": "🤝", "tip": "ALONG WITH = avancer harmonieusement avec"}, {"pv": "RUN OUT OF", "v": "RUN", "p1": "OUT", "p2": "OF", "m": "Etre a court de quelque chose", "e": "We ran out of money before payday.", "f": "On etait a court d argent avant la paie.", "t": "money", "l": 2, "em": "🚨", "tip": "OUT OF = les stocks s epuisent"}, {"pv": "CATCH UP WITH", "v": "CATCH", "p1": "UP", "p2": "WITH", "m": "Rattraper quelqu un", "e": "I need to catch up with you on the news.", "f": "Je dois te rattraper sur les nouvelles.", "t": "social", "l": 2, "em": "🏃", "tip": "UP WITH = rejoindre quelqu un en avance"}, {"pv": "COME UP WITH", "v": "COME", "p1": "UP", "p2": "WITH", "m": "Inventer / Trouver une idee", "e": "She came up with a brilliant plan.", "f": "Elle a trouve un plan brillant.", "t": "work", "l": 2, "em": "💡", "tip": "UP WITH = faire emerger une idee vers le haut"}, {"pv": "KEEP UP WITH", "v": "KEEP", "p1": "UP", "p2": "WITH", "m": "Suivre le rythme de", "e": "It is hard to keep up with technology.", "f": "C est dur de suivre la technologie.", "t": "work", "l": 2, "em": "📈", "tip": "UP WITH = maintenir la vitesse de quelqu un"}, {"pv": "END UP WITH", "v": "END", "p1": "UP", "p2": "WITH", "m": "Se retrouver avec a la fin", "e": "He ended up with more debt than before.", "f": "Il s est retrouve avec plus de dettes.", "t": "money", "l": 2, "em": "😬", "tip": "UP WITH = arriver finalement avec"}, {"pv": "GO ALONG WITH", "v": "GO", "p1": "ALONG", "p2": "WITH", "m": "Accepter / Suivre une idee", "e": "I will go along with your suggestion.", "f": "Je vais suivre ta suggestion.", "t": "social", "l": 2, "em": "✅", "tip": "ALONG WITH = avancer dans la meme direction"}, {"pv": "GET BACK TO", "v": "GET", "p1": "BACK", "p2": "TO", "m": "Repondre a / Revenir a", "e": "I will get back to you by Friday.", "f": "Je te repondrai d ici vendredi.", "t": "work", "l": 2, "em": "↩️", "tip": "BACK TO = retourner vers quelqu un"}, {"pv": "LOOK DOWN ON", "v": "LOOK", "p1": "DOWN", "p2": "ON", "m": "Mepriser / Regarder de haut", "e": "Never look down on someone struggling.", "f": "Ne meprise jamais quelqu un qui lutte.", "t": "social", "l": 2, "em": "😤", "tip": "DOWN ON = regarder de haut vers le bas"}, {"pv": "COME DOWN WITH", "v": "COME", "p1": "DOWN", "p2": "WITH", "m": "Tomber malade de", "e": "She came down with a bad cold.", "f": "Elle est tombee malade d un mauvais rhume.", "t": "daily", "l": 2, "em": "🤒", "tip": "DOWN WITH = descendre vers la maladie"}, {"pv": "PUT UP WITH", "v": "PUT", "p1": "UP", "p2": "WITH", "m": "Tolerer / Supporter quelque chose", "e": "I cannot put up with this noise anymore.", "f": "Je ne peux plus supporter ce bruit.", "t": "emotion", "l": 3, "em": "😤", "tip": "UP WITH = mettre vers le haut pour endurer"}, {"pv": "STAND UP FOR", "v": "STAND", "p1": "UP", "p2": "FOR", "m": "Defendre / Soutenir une cause", "e": "Always stand up for what you believe in.", "f": "Defends toujours ce en quoi tu crois.", "t": "social", "l": 3, "em": "🦁", "tip": "UP FOR = se lever pour defendre"}, {"pv": "GET RID OF", "v": "GET", "p1": "RID", "p2": "OF", "m": "Se debarrasser definitvement de", "e": "Get rid of toxic relationships now.", "f": "Debarrasse-toi des relations toxiques.", "t": "emotion", "l": 3, "em": "🗑️", "tip": "RID OF = nettoyer completement"}, {"pv": "MAKE UP FOR", "v": "MAKE", "p1": "UP", "p2": "FOR", "m": "Compenser / Rattraper", "e": "I will work harder to make up for lost time.", "f": "Je travaillerai plus dur pour rattraper.", "t": "emotion", "l": 3, "em": "⚖️", "tip": "UP FOR = construire pour compenser"}, {"pv": "LIVE UP TO", "v": "LIVE", "p1": "UP", "p2": "TO", "m": "Etre a la hauteur de", "e": "He struggled to live up to expectations.", "f": "Il a eu du mal a etre a la hauteur.", "t": "emotion", "l": 3, "em": "🏆", "tip": "UP TO = vivre au niveau de"}, {"pv": "DO AWAY WITH", "v": "DO", "p1": "AWAY", "p2": "WITH", "m": "Abolir / Supprimer completement", "e": "Time to do away with this old rule.", "f": "Il est temps de supprimer cette vieille regle.", "t": "work", "l": 3, "em": "🗑️", "tip": "AWAY WITH = faire partir definitvement"}, {"pv": "FALL BACK ON", "v": "FALL", "p1": "BACK", "p2": "ON", "m": "Se rabattre sur un plan B", "e": "Always have savings to fall back on.", "f": "Aie toujours des economies de secours.", "t": "money", "l": 3, "em": "🛡️", "tip": "BACK ON = tomber sur quelque chose de securise"}, {"pv": "CUT DOWN ON", "v": "CUT", "p1": "DOWN", "p2": "ON", "m": "Reduire la consommation de", "e": "I need to cut down on sugar and coffee.", "f": "Je dois reduire ma consommation de sucre.", "t": "daily", "l": 3, "em": "✂️", "tip": "DOWN ON = couper vers le bas pour reduire"}, {"pv": "LOOK OUT FOR", "v": "LOOK", "p1": "OUT", "p2": "FOR", "m": "Surveiller / Faire attention a", "e": "Look out for signs of burnout at work.", "f": "Fais attention aux signes de burnout.", "t": "work", "l": 3, "em": "👀", "tip": "OUT FOR = regarder en dehors pour surveiller"}, {"pv": "GIVE UP ON", "v": "GIVE", "p1": "UP", "p2": "ON", "m": "Abandonner quelqu un ou quelque chose", "e": "Never give up on your dreams.", "f": "Ne renonce jamais a tes reves.", "t": "emotion", "l": 3, "em": "🚫", "tip": "UP ON = abandonner completement"}, {"pv": "HOLD ON TO", "v": "HOLD", "p1": "ON", "p2": "TO", "m": "S accrocher a / Garder precieusement", "e": "Hold on to your faith through the storm.", "f": "Accroche-toi a ta foi a travers la tempete.", "t": "emotion", "l": 3, "em": "🙏", "tip": "ON TO = s accrocher sur quelque chose"}, {"pv": "MOVE ON FROM", "v": "MOVE", "p1": "ON", "p2": "FROM", "m": "Tourner la page de", "e": "It is time to move on from the past.", "f": "Il est temps de tourner la page du passe.", "t": "emotion", "l": 3, "em": "🚶", "tip": "ON FROM = avancer loin de quelque chose"}, {"pv": "BUILD ON", "v": "BUILD", "p1": "ON", "p2": "", "m": "Baser / Construire sur quelque chose", "e": "Build on your strengths every day.", "f": "Construis sur tes forces chaque jour.", "t": "work", "l": 3, "em": "🏗️", "tip": "ON = construire par-dessus une base"}];
+var FDB3={"GET+AWAY+WITH": {"m": "S en tirer sans punition", "e": "You will not get away with this!", "tip": "AWAY WITH = s echapper sans consequences"}, "LOOK+FORWARD+TO": {"m": "Attendre avec impatience", "e": "I am looking forward to your visit!", "tip": "FORWARD TO = regarder vers l avant"}, "GET+ALONG+WITH": {"m": "Bien s entendre avec", "e": "She gets along with everyone.", "tip": "ALONG WITH = avancer harmonieusement"}, "RUN+OUT+OF": {"m": "Etre a court de quelque chose", "e": "We ran out of money before payday.", "tip": "OUT OF = les stocks s epuisent"}, "CATCH+UP+WITH": {"m": "Rattraper quelqu un", "e": "I need to catch up with you.", "tip": "UP WITH = rejoindre quelqu un en avance"}, "COME+UP+WITH": {"m": "Inventer / Trouver une idee", "e": "She came up with a brilliant plan.", "tip": "UP WITH = faire emerger une idee"}, "KEEP+UP+WITH": {"m": "Suivre le rythme de", "e": "It is hard to keep up with technology.", "tip": "UP WITH = maintenir la vitesse de"}, "END+UP+WITH": {"m": "Se retrouver avec a la fin", "e": "He ended up with more debt.", "tip": "UP WITH = arriver finalement avec"}, "GO+ALONG+WITH": {"m": "Accepter une idee", "e": "I will go along with your suggestion.", "tip": "ALONG WITH = avancer dans la meme direction"}, "GET+BACK+TO": {"m": "Repondre a / Revenir a", "e": "I will get back to you by Friday.", "tip": "BACK TO = retourner vers quelqu un"}, "LOOK+DOWN+ON": {"m": "Mepriser / Regarder de haut", "e": "Never look down on anyone.", "tip": "DOWN ON = regarder de haut vers le bas"}, "COME+DOWN+WITH": {"m": "Tomber malade de", "e": "She came down with a bad cold.", "tip": "DOWN WITH = descendre vers la maladie"}, "PUT+UP+WITH": {"m": "Tolerer / Supporter quelque chose", "e": "I cannot put up with this noise!", "tip": "UP WITH = endurer avec effort"}, "STAND+UP+FOR": {"m": "Defendre / Soutenir une cause", "e": "Always stand up for what you believe in.", "tip": "UP FOR = se lever pour defendre"}, "GET+RID+OF": {"m": "Se debarrasser definitvement de", "e": "Get rid of toxic relationships now.", "tip": "RID OF = nettoyer completement"}, "MAKE+UP+FOR": {"m": "Compenser / Rattraper", "e": "I will work harder to make up for lost time.", "tip": "UP FOR = construire pour compenser"}, "LIVE+UP+TO": {"m": "Etre a la hauteur de", "e": "He struggled to live up to expectations.", "tip": "UP TO = vivre au niveau de"}, "DO+AWAY+WITH": {"m": "Abolir / Supprimer completement", "e": "Time to do away with this old rule.", "tip": "AWAY WITH = faire partir definitvement"}, "FALL+BACK+ON": {"m": "Se rabattre sur un plan B", "e": "Always have savings to fall back on.", "tip": "BACK ON = tomber sur quelque chose de securise"}, "CUT+DOWN+ON": {"m": "Reduire la consommation de", "e": "I need to cut down on sugar.", "tip": "DOWN ON = couper vers le bas"}, "LOOK+OUT+FOR": {"m": "Surveiller / Faire attention a", "e": "Look out for signs of burnout.", "tip": "OUT FOR = regarder en dehors pour surveiller"}, "GIVE+UP+ON": {"m": "Abandonner quelqu un ou quelque chose", "e": "Never give up on your dreams.", "tip": "UP ON = abandonner completement"}, "HOLD+ON+TO": {"m": "S accrocher a / Garder precieusement", "e": "Hold on to your faith through the storm.", "tip": "ON TO = s accrocher sur quelque chose"}, "MOVE+ON+FROM": {"m": "Tourner la page de", "e": "It is time to move on from the past.", "tip": "ON FROM = avancer loin de quelque chose"}, "BUILD+ON+": {"m": "Baser / Construire sur quelque chose", "e": "Build on your strengths every day.", "tip": "ON = construire par-dessus une base"}};
+var S={level:1,xp:0,games:0,correct:0,streak:0,ach:{}};
+var selV=null,selP=null;
+var fusPhase="idle",fusT=0,fusSparks=[],fusV="",fusP="";
+var legoI=0,legoTimer=null;
+var memSel=[],memMatch=[],memCards=[];
+var fbPVs=[],fbIdx=0,fbOpts=[],fbCorr=0;
+var sqPVs=[],sqIdx=0,sqOpts=[],sqCorr=0,sqTime=10,sqDone=false,sqTmr=null;
+var fcPVs=[],fcIdx=0,fcFlipped=false;
+var gScore=0;
+
+// ── BG CANVAS ──────────────────────────────────────────────────────────
+var bgC=document.getElementById("bgcanvas");
+var bgX=bgC.getContext("2d");
+var bgPs=[];
+function resBg(){bgC.width=window.innerWidth;bgC.height=window.innerHeight;}
+resBg();
+window.addEventListener("resize",resBg);
+function BgP(){
+  this.x=Math.random()*bgC.width;this.y=Math.random()*bgC.height;
+  this.vx=(Math.random()-.5)*.25;this.vy=(Math.random()-.5)*.25;
+  this.r=Math.random()*1.5+.4;
+  var cs=["rgba(0,212,255,","rgba(255,210,52,","rgba(0,255,136,","rgba(191,95,255,"];
+  this.c=cs[Math.floor(Math.random()*cs.length)];
+  this.a=Math.random()*.35+.04;this.life=Math.random()*350+180;this.age=0;
+}
+BgP.prototype.update=function(){this.x+=this.vx;this.y+=this.vy;this.age++;if(this.age>this.life||this.x<0||this.x>bgC.width||this.y<0||this.y>bgC.height){var n=new BgP();this.x=n.x;this.y=n.y;this.vx=n.vx;this.vy=n.vy;this.r=n.r;this.c=n.c;this.a=n.a;this.life=n.life;this.age=0;}};
+BgP.prototype.draw=function(){var fa=this.age<18?this.age/18:this.age>this.life-18?(this.life-this.age)/18:1;bgX.beginPath();bgX.arc(this.x,this.y,this.r,0,Math.PI*2);bgX.fillStyle=this.c+(this.a*fa)+")";bgX.fill();};
+for(var i=0;i<60;i++)bgPs.push(new BgP());
+function animBg(){
+  bgX.clearRect(0,0,bgC.width,bgC.height);
+  var g=bgX.createRadialGradient(bgC.width/2,bgC.height/2,0,bgC.width/2,bgC.height/2,Math.max(bgC.width,bgC.height)*.8);
+  g.addColorStop(0,"rgba(8,12,36,1)");g.addColorStop(1,"rgba(4,7,26,1)");
+  bgX.fillStyle=g;bgX.fillRect(0,0,bgC.width,bgC.height);
+  bgX.fillStyle="rgba(255,255,255,.012)";
+  for(var x=0;x<bgC.width;x+=55)for(var y=0;y<bgC.height;y+=55){bgX.beginPath();bgX.arc(x,y,1,0,Math.PI*2);bgX.fill();}
+  bgPs.forEach(function(p){p.update();p.draw();});
+  requestAnimationFrame(animBg);
+}
+animBg();
+
+// ── FUSION CANVAS ──────────────────────────────────────────────────────
+var fc=document.getElementById("fusionCanvas");
+var fx=fc.getContext("2d");
+function Spk(x,y,vx,vy,c){this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.c=c;this.life=20+Math.random()*18;this.age=0;this.r=Math.random()*2.5+.8;}
+Spk.prototype.update=function(){this.x+=this.vx;this.y+=this.vy;this.vx*=.9;this.vy*=.9;this.vy+=.09;this.age++;};
+Spk.prototype.draw=function(){var a=1-this.age/this.life;fx.beginPath();fx.arc(this.x,this.y,this.r*a,0,Math.PI*2);fx.fillStyle=this.c.replace("1)",a+")");fx.fill();};
+function mkSparks(x,y){for(var i=0;i<30;i++){var ang=Math.random()*Math.PI*2,spd=Math.random()*4+1.5;var cs=["rgba(0,212,255,1)","rgba(255,210,52,1)","rgba(255,51,85,1)","rgba(255,255,255,1)"];fusSparks.push(new Spk(x,y,Math.cos(ang)*spd,Math.sin(ang)*spd,cs[Math.floor(Math.random()*4)]));}};
+function drawAtom(x,y,lbl,col,r){var g=fx.createRadialGradient(x-r*.22,y-r*.22,0,x,y,r);g.addColorStop(0,"rgba(255,255,255,.5)");g.addColorStop(.5,col.replace("1)",".8)"));g.addColorStop(1,col.replace("1)",".3)"));fx.beginPath();fx.arc(x,y,r,0,Math.PI*2);fx.fillStyle=g;fx.fill();fx.strokeStyle=col;fx.lineWidth=1.5;fx.stroke();fx.fillStyle="#fff";fx.font="bold "+(r*.62)+"px Fredoka One,cursive";fx.textAlign="center";fx.textBaseline="middle";fx.fillText(lbl,x,y);}
+function drawFusion(){
+  fx.clearRect(0,0,180,180);var cx=90,cy=90;
+  if(fusPhase==="idle"){fx.strokeStyle="rgba(255,255,255,.05)";fx.lineWidth=1;fx.beginPath();fx.arc(54,cy,25,0,Math.PI*2);fx.stroke();fx.beginPath();fx.arc(126,cy,20,0,Math.PI*2);fx.stroke();fx.fillStyle="rgba(255,255,255,.08)";fx.font="12px Fredoka One,cursive";fx.textAlign="center";fx.textBaseline="middle";fx.fillText("?",54,cy);fx.fillText("?",126,cy);return;}
+  if(fusPhase==="orbit"){fusT+=.05;var rad=50-fusT*26;var va={x:cx-Math.cos(fusT*2.4)*rad,y:cy+Math.sin(fusT*2.4)*rad*.38};var pa={x:cx+Math.cos(fusT*2.4)*rad,y:cy-Math.sin(fusT*2.4)*rad*.38};var len=Math.hypot(pa.x-va.x,pa.y-va.y);if(len<82){var lg=fx.createLinearGradient(va.x,va.y,pa.x,pa.y);lg.addColorStop(0,"rgba(0,212,255,.35)");lg.addColorStop(.5,"rgba(255,255,255,.6)");lg.addColorStop(1,"rgba(255,210,52,.35)");fx.beginPath();fx.moveTo(va.x,va.y);fx.lineTo(pa.x,pa.y);fx.strokeStyle=lg;fx.lineWidth=1.8;fx.stroke();}drawAtom(va.x,va.y,fusV,"rgba(0,212,255,1)",23);drawAtom(pa.x,pa.y,fusP,"rgba(255,210,52,1)",18);if(fusT>1.55){mkSparks(cx,cy);fusPhase="explode";fusT=0;}return;}
+  if(fusPhase==="explode"){fusT+=.06;var fl=1-fusT*2;if(fl>0){fx.fillStyle="rgba(255,255,255,"+(fl*.6)+")";fx.fillRect(0,0,180,180);}fusSparks=fusSparks.filter(function(s){return s.age<s.life;});fusSparks.forEach(function(s){s.update();s.draw();});for(var r=1;r<=3;r++){var ring=fusT*72*r*.42;var aa=Math.max(0,1-ring/80);if(aa>0){fx.beginPath();fx.arc(cx,cy,ring,0,Math.PI*2);fx.strokeStyle="rgba("+(r===1?"0,212,255":r===2?"255,210,52":"255,51,85")+","+aa+")";fx.lineWidth=1.8;fx.stroke();}}if(fusT>1.12&&fusSparks.length<4){fusPhase="result";fusT=0;showFusResult();}return;}
+  if(fusPhase==="result"){fusT+=.04;var glow=Math.sin(fusT*2)*.5+.5;var r=30+glow*5;var grd=fx.createRadialGradient(cx,cy,0,cx,cy,r+20);grd.addColorStop(0,"rgba(255,210,52,.25)");grd.addColorStop(.5,"rgba(0,212,255,.18)");grd.addColorStop(1,"rgba(255,51,85,0)");fx.beginPath();fx.arc(cx,cy,r+20,0,Math.PI*2);fx.fillStyle=grd;fx.fill();var g2=fx.createRadialGradient(cx-r*.2,cy-r*.2,0,cx,cy,r);g2.addColorStop(0,"rgba(255,255,255,.55)");g2.addColorStop(.4,"rgba(0,212,255,.78)");g2.addColorStop(.7,"rgba(255,210,52,.68)");g2.addColorStop(1,"rgba(255,51,85,.38)");fx.beginPath();fx.arc(cx,cy,r,0,Math.PI*2);fx.fillStyle=g2;fx.fill();var ea=fusT*3;var ex=cx+Math.cos(ea)*(r+10),ey=cy+Math.sin(ea)*(r+10);fx.beginPath();fx.arc(ex,ey,2.8,0,Math.PI*2);fx.fillStyle="rgba(0,229,204,.9)";fx.fill();var sc=Math.min(1,fusT*3);if(sc>.28){fx.globalAlpha=Math.min(1,(sc-.28)*1.4);fx.fillStyle="#fff";fx.font="bold 11px Fredoka One,cursive";fx.textAlign="center";fx.textBaseline="middle";fx.fillText(fusV+" "+fusP,cx,cy);fx.globalAlpha=1;}return;}
+}
+setInterval(drawFusion,1000/60);
+
+// ── HELPERS ────────────────────────────────────────────────────────────
+function getPVs(theme){return PV.filter(function(p){return p.l<=S.level&&(!theme||p.t===theme);});}
+function shuffle(a){return a.slice().sort(function(){return Math.random()-.5;});}
+function addXP(n){S.xp+=n;var lv=Math.floor(S.xp/200)+1;var pct=(S.xp%200)/200*100;var f=document.getElementById("h-xpf");if(f)f.style.width=pct+"%";var xn=document.getElementById("h-xpn");if(xn)xn.textContent=S.xp;var px=document.getElementById("p-xp");if(px)px.textContent=S.xp;var pl=document.getElementById("p-lv");if(pl)pl.textContent=lv;var pxl=document.getElementById("p-xpl");if(pxl)pxl.textContent=(S.xp%200)+" / 200 XP";var lpb=document.getElementById("p-lpb");if(lpb)lpb.style.width=pct+"%";checkAch();}
+function toast(msg,ok){var t=document.getElementById("toast-el");t.textContent=msg;t.className="toast "+(ok===false?"err":"ok");t.style.display="block";setTimeout(function(){t.style.display="none";},2300);}
+
+// ── NAVIGATION ─────────────────────────────────────────────────────────
+function showPage(id){document.querySelectorAll(".page").forEach(function(p){p.classList.add("hidden");});document.getElementById(id).classList.remove("hidden");}
+function showTab(name){document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name);});document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on");});document.getElementById("panel-"+name).classList.add("on");}
+
+// ── LEVEL ──────────────────────────────────────────────────────────────
+var LN={1:"🌱 DEBUTANT",2:"🔥 INTERMEDIAIRE",3:"⚡ AVANCE"};
+var LC={1:"var(--lv1)",2:"var(--lv2)",3:"var(--lv3)"};
+function startApp(lv){
+  S.level=lv;
+  showPage("pg-app");
+  var hl=document.getElementById("h-lvl");
+  hl.textContent=LN[lv];hl.style.color=LC[lv];hl.style.borderColor=LC[lv];
+  buildLesson();buildDict();buildProgress();buildAch();
+  show3WordSection();
+}
+
+// ── LEGO ───────────────────────────────────────────────────────────────
+function buildLego(){
+  var nav=document.getElementById("lnav");nav.innerHTML="";
+  LEGO.forEach(function(_,i){var d=document.createElement("div");d.className="ldot"+(i===0?" on":"");d.addEventListener("click",function(){setLego(i);});nav.appendChild(d);});
+  setLego(0);
+  if(legoTimer)clearInterval(legoTimer);
+  legoTimer=setInterval(function(){setLego((legoI+1)%LEGO.length);},4000);
+}
+function setLego(i){
+  legoI=i;var ex=LEGO[i];
+  var bv=document.getElementById("lbv"),bp=document.getElementById("lbp"),br=document.getElementById("lbr");
+  var lm=document.getElementById("lmean"),lt=document.getElementById("ltip");
+  [bv,bp,br].forEach(function(e){e.style.transition="all .18s";e.style.opacity="0";e.style.transform="scale(.85)";});
+  setTimeout(function(){
+    if(bv)bv.textContent=ex.v;if(bp)bp.textContent=ex.p;if(br)br.textContent=ex.r;
+    if(lm)lm.textContent=ex.em+" "+ex.m;if(lt)lt.textContent="💡 "+ex.tip;
+    [bv,bp,br].forEach(function(e){e.style.opacity="1";e.style.transform="scale(1)";});
+    document.querySelectorAll(".ldot").forEach(function(d,j){d.classList.toggle("on",j===i);});
+  },200);
+}
+
+// ── LESSON ─────────────────────────────────────────────────────────────
+var PARTS=[
+  {p:"UP",em:"⬆️",c:"#ffd234",bg:"rgba(255,210,52,.07)",logic:"Montee · Completion · Accumulation",desc:"UP indique un mouvement vers le haut, une accumulation, ou la completion totale de quelque chose.",ex:["WAKE UP ⏰","SAVE UP 💰","GIVE UP 🚫","BUILD UP 🏗️","STAND UP 🙋","CLEAN UP 🧹"]},
+  {p:"DOWN",em:"⬇️",c:"#4d9fff",bg:"rgba(77,159,255,.07)",logic:"Descente · Reduction · Declin",desc:"DOWN suggere un mouvement vers le bas, une diminution ou un affaiblissement.",ex:["CALM DOWN 😌","SLOW DOWN 🐢","BREAK DOWN ⚙️","CUT DOWN ✂️","WRITE DOWN ✏️","STEP DOWN ⬇️"]},
+  {p:"OUT",em:"💨",c:"#ff8c00",bg:"rgba(255,140,0,.07)",logic:"Sortie · Liberation · Epuisement",desc:"OUT designe une sortie vers l exterieur, une revelation ou une utilisation totale jusqu a epuisement.",ex:["FIND OUT 🔍","BURN OUT 😵","GO OUT 🌙","EAT OUT 🍽️","WORK OUT 💪","CALL OUT 📢"]},
+  {p:"IN",em:"🔽",c:"#bf5fff",bg:"rgba(191,95,255,.07)",logic:"Entree · Inclusion · Integration",desc:"IN marque un mouvement vers l interieur, une participation ou une integration dans un groupe.",ex:["COME IN 🚪","CHECK IN 🏨","CHIP IN 🤝","JOIN IN 🎉","HAND IN 📝","LOG IN 💻"]},
+  {p:"BACK",em:"🔄",c:"#00ff88",bg:"rgba(0,255,136,.07)",logic:"Retour · Reponse · Recuperation",desc:"BACK indique un retour a un etat precedent, une reponse ou une recuperation de quelque chose.",ex:["CALL BACK 📞","COME BACK 🏠","PAY BACK 💸","GO BACK 🔙","GIVE BACK ↩️","WIN BACK 🏆"]},
+  {p:"ON",em:"▶️",c:"#00e5cc",bg:"rgba(0,229,204,.07)",logic:"Continuation · Activation · Perseverance",desc:"ON suggere une continuation en avant, une activation ou une perseverance.",ex:["CARRY ON 💪","GO ON 🚀","KEEP ON ♾️","HOLD ON ✋","MOVE ON 🚶","TURN ON 💡"]},
+];
+var THEMES=[
+  {k:"daily",n:"🏡 Quotidien",c:"rgba(0,212,255,.4)"},
+  {k:"love",n:"❤️ Amour",c:"rgba(255,51,85,.4)"},
+  {k:"money",n:"💰 Argent",c:"rgba(255,210,52,.4)"},
+  {k:"work",n:"💼 Travail",c:"rgba(0,255,136,.4)"},
+  {k:"emotion",n:"😊 Emotions",c:"rgba(191,95,255,.4)"},
+  {k:"social",n:"🤝 Social",c:"rgba(255,140,0,.4)"},
+];
+function buildLesson(){
+  buildLego();
+  var pa=document.getElementById("parts-area");pa.innerHTML="";
+  PARTS.forEach(function(pt){
+    var s=document.createElement("div");s.className="part-section";
+    var h=document.createElement("div");h.className="phdr";h.style.cssText="border-color:"+pt.c+"22;background:"+pt.bg;
+    h.innerHTML="<div class='pbig' style='color:"+pt.c+"'>"+pt.em+" "+pt.p+"</div><div><div class='plogic' style='color:"+pt.c+"'>"+pt.logic+"</div><div class='psub'>"+pt.desc+"</div></div>";
+    var ex=document.createElement("div");ex.style.cssText="padding:9px 0 2px";
+    var row=document.createElement("div");row.className="pexrow";
+    pt.ex.forEach(function(e){var chip=document.createElement("div");chip.className="pex";chip.style.cssText="border-color:"+pt.c+"40;color:"+pt.c;chip.textContent=e;row.appendChild(chip);});
+    ex.appendChild(row);s.appendChild(h);s.appendChild(ex);pa.appendChild(s);
+  });
+  var ta=document.getElementById("theme-area");ta.innerHTML="";
+  THEMES.forEach(function(th){
+    var pvs=getPVs(th.k);if(!pvs.length)return;
+    var wrap=document.createElement("div");wrap.style.marginBottom="16px";
+    var hdr=document.createElement("div");hdr.className="theme-hdr";hdr.style.borderColor=th.c;hdr.textContent=th.n+" ("+pvs.length+")";
+    var grid=document.createElement("div");grid.className="theme-grid";
+    pvs.forEach(function(pv){
+      var c=document.createElement("div");c.className="tcard";
+      c.innerHTML="<div class='tpv'>"+pv.em+" "+pv.pv+"</div><div class='tm'>"+pv.m+"</div><div class='te'>"+pv.e+"</div>";
+      grid.appendChild(c);
+    });
+    wrap.appendChild(hdr);wrap.appendChild(grid);ta.appendChild(wrap);
+  });
+}
+
+// ── LAB ────────────────────────────────────────────────────────────────
+document.querySelectorAll(".vbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".vbtn").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");selV=b.dataset.v;fusV=selV;
+    if(selV&&selP)trigFusion();
+  });
+});
+document.querySelectorAll(".pbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".pbtn").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");selP=b.dataset.p;fusP=selP;
+    if(selV&&selP)trigFusion();
+  });
+});
+function trigFusion(){
+  fusPhase="orbit";fusT=0;fusSparks=[];fusV=selV;fusP=selP;
+  document.getElementById("fusion-info").innerHTML="<div class='fi-wait'>⚡ Fusion en cours...</div>";
+  addXP(5);
+}
+function showFusResult(){
+  var k=selV+"+"+selP;var d=FDB[k];var info=document.getElementById("fusion-info");
+  if(d){info.innerHTML="<div class='fi-res'><div class='fi-pv'>"+selV+" "+selP+"</div><div class='fi-m'>"+d.m+"</div><div class='fi-e'>"+d.e+"</div><div class='fi-t'>💡 "+d.tip+"</div></div>";}
+  else{info.innerHTML="<div class='fi-res'><div class='fi-pv' style='font-size:clamp(18px,2.5vw,30px)'>"+selV+" "+selP+"</div><div style='font-size:13px;color:rgba(255,165,0,.6);font-weight:700;margin-top:8px'>Combinaison peu commune !<br>Essaie une autre ✨</div></div>";}
+}
+
+// ── DICT ───────────────────────────────────────────────────────────────
+var LM={1:"DEBUT",2:"INTER",3:"AVANCE"};var LC2={1:"var(--lv1)",2:"var(--lv2)",3:"var(--lv3)"};var TM={daily:"🏡",love:"❤️",money:"💰",work:"💼",emotion:"😊",social:"🤝",travel:"✈️",family:"👨‍👩‍👧"};
+function buildDict(){filterDict();}
+function filterDict(){
+  var q=(document.getElementById("d-search").value||"").toUpperCase();
+  var pt=document.getElementById("d-part").value;
+  var th=document.getElementById("d-theme").value;
+  var f=getPVs("").filter(function(pv){
+    if(q&&!pv.pv.includes(q)&&!pv.m.toUpperCase().includes(q)&&!pv.v.includes(q))return false;
+    if(pt&&pv.p!==pt&&!pv.pv.includes(" "+pt))return false;
+    if(th&&pv.t!==th)return false;
+    return true;
+  });
+  document.getElementById("d-count").textContent=f.length+" phrasal verbs trouves";
+  var res=document.getElementById("d-results");
+  if(!f.length){res.innerHTML="<div class='dempty'>🔍 Aucun resultat...</div>";return;}
+  res.innerHTML="";
+  f.forEach(function(pv){
+    var c=document.createElement("div");c.className="dcard";
+    c.innerHTML="<div class='dpv' style='color:"+LC2[pv.l]+"'>"+pv.em+" "+pv.pv+"</div><div class='dm'>"+pv.m+"</div><div class='de'>"+pv.e+"<div class='df'>→ "+pv.f+"</div></div><div class='dtip'>💡 "+pv.tip+"</div><div class='dbadges'><span class='dbadge' style='border-color:"+LC2[pv.l]+";color:"+LC2[pv.l]+"'>"+LM[pv.l]+"</span><span class='dbadge' style='border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.35)'>"+(TM[pv.t]||"📌")+" "+pv.t.toUpperCase()+"</span></div>";
+    res.appendChild(c);
+  });
+}
+document.getElementById("d-search").addEventListener("input",filterDict);
+document.getElementById("d-part").addEventListener("change",filterDict);
+document.getElementById("d-theme").addEventListener("change",filterDict);
+
+// ── GAMES ──────────────────────────────────────────────────────────────
+function openOverlay(title){
+  document.getElementById("ov-title").textContent=title;
+  document.getElementById("ov-score").textContent="";
+  document.getElementById("overlay").classList.remove("hidden");
+}
+function closeOverlay(){
+  document.getElementById("overlay").classList.add("hidden");
+  if(sqTmr)clearInterval(sqTmr);
+  checkAch();
+}
+function updScore(){document.getElementById("ov-score").textContent=gScore>0?"⭐ "+gScore+" pts":"";}
+function getGPVs(){return shuffle(getPVs("")).slice(0,Math.min(getPVs("").length,20));}
+
+// MEMORY
+function buildMemory(){
+  openOverlay("🃏 Cartes Magiques");
+  S.games++;document.getElementById("p-g").textContent=S.games;
+  gScore=0;updScore();
+  var pvs=getGPVs().slice(0,6);
+  var pairs=[];
+  pvs.forEach(function(pv){pairs.push({id:pv.pv,text:pv.pv,isFr:false});pairs.push({id:pv.pv,text:pv.m,isFr:true});});
+  pairs=shuffle(pairs);memCards=pairs;memSel=[];memMatch=[];
+  var body=document.getElementById("ov-body");
+  body.innerHTML="";
+  var g=document.createElement("div");g.className="mgrid";
+  pairs.forEach(function(card,idx){
+    var el=document.createElement("div");el.className="mcard hide";
+    el.textContent="❓";el.dataset.idx=idx;el.dataset.id=card.id;
+    el.addEventListener("click",function(){flipMem(el,idx,card);});
+    g.appendChild(el);
+  });
+  body.appendChild(g);
+  var msg=document.createElement("div");msg.id="mem-msg";msg.style.cssText="margin-top:11px;text-align:center;font-family:Fredoka One,cursive;font-size:13px;color:rgba(255,255,255,.35)";
+  msg.textContent="Trouve les paires phrasal verb et signification !";
+  body.appendChild(msg);
+  addXP(10);
+}
+function flipMem(el,idx,card){
+  if(el.classList.contains("match")||el.classList.contains("flip")||memSel.length>=2)return;
+  el.classList.remove("hide");el.classList.add("flip");el.textContent=card.text;
+  memSel.push({el:el,idx:idx,card:card});
+  if(memSel.length===2){
+    var a=memSel[0],b=memSel[1];
+    if(a.card.id===b.card.id&&a.idx!==b.idx){
+      setTimeout(function(){
+        a.el.classList.add("match");b.el.classList.add("match");
+        memMatch.push(a.card.id);memSel=[];
+        gScore+=15;updScore();S.correct++;document.getElementById("p-c").textContent=S.correct;
+        addXP(15);toast("✅ Paire trouvee ! +15 pts");
+        if(memMatch.length===memCards.length/2){var m=document.getElementById("mem-msg");if(m)m.innerHTML="<span style='color:var(--gold)'>🏆 Toutes les paires trouvees !</span>";}
+      },280);
+    } else {
+      setTimeout(function(){
+        a.el.classList.remove("flip");b.el.classList.remove("flip");
+        a.el.classList.add("hide");b.el.classList.add("hide");
+        a.el.textContent="❓";b.el.textContent="❓";memSel=[];
+        toast("❌ Essaie encore !",false);
+      },800);
+    }
+  }
+}
+
+// FILL BLANK
+function buildFill(){
+  openOverlay("✏️ La Phrase Manquante");
+  S.games++;document.getElementById("p-g").textContent=S.games;
+  gScore=0;fbPVs=getGPVs().slice(0,10);fbIdx=0;
+  renderFill();addXP(10);
+}
+function renderFill(){
+  var body=document.getElementById("ov-body");
+  if(fbIdx>=fbPVs.length){
+    body.innerHTML="";
+    var d=document.createElement("div");d.style.cssText="text-align:center;padding:18px";
+    d.innerHTML="<div style='font-size:50px;margin-bottom:11px'>🏆</div><div style='font-family:Fredoka One,cursive;font-size:28px;color:var(--gold)'>"+gScore+" points !</div><div style='margin-top:9px;font-size:14px;color:rgba(255,255,255,.42)'>Tu as termine les 10 questions !</div>";
+    var rb=document.createElement("button");rb.className="btn btnb btns";rb.style.marginTop="13px";rb.textContent="🔄 Rejouer";
+    rb.addEventListener("click",function(){fbPVs=getGPVs().slice(0,10);fbIdx=0;gScore=0;updScore();renderFill();});
+    d.appendChild(rb);body.appendChild(d);return;
+  }
+  var pv=fbPVs[fbIdx];
+  var wrongs=shuffle(PV.filter(function(p){return p.pv!==pv.pv&&p.l<=S.level;})).slice(0,3).map(function(p){return p.m;});
+  fbOpts=shuffle([pv.m].concat(wrongs));
+  fbCorr=fbOpts.indexOf(pv.m);
+  var sent=pv.e.includes(pv.pv)?pv.e.replace(pv.pv,"<span class='fbblank'>"+pv.pv+"</span>"):"<span class='fbblank'>"+pv.pv+"</span> — "+pv.e;
+  body.innerHTML="";
+  var qn=document.createElement("div");qn.style.cssText="font-family:Orbitron,sans-serif;font-size:9px;color:rgba(255,255,255,.26);margin-bottom:9px;letter-spacing:2px";
+  qn.textContent="QUESTION "+(fbIdx+1)+" / "+fbPVs.length;body.appendChild(qn);
+  var qs=document.createElement("div");qs.className="fbq";qs.innerHTML='"'+sent+'"';body.appendChild(qs);
+  var qi=document.createElement("div");qi.style.cssText="font-size:11px;color:rgba(255,255,255,.26);text-align:center;margin-bottom:10px;font-weight:600";
+  qi.innerHTML="Que signifie <b style='color:var(--gold)'>"+pv.pv+"</b> dans cette phrase ?";body.appendChild(qi);
+  var og=document.createElement("div");og.className="fbopts";
+  fbOpts.forEach(function(o,i){
+    var btn=document.createElement("div");btn.className="fbopt";btn.textContent=o;
+    btn.addEventListener("click",function(){answerFill(btn,i);});
+    og.appendChild(btn);
+  });
+  body.appendChild(og);
+  var fb=document.createElement("div");fb.className="feedback";fb.id="fb-fb";body.appendChild(fb);
+  var nb=document.createElement("button");nb.className="btn btnb btns";nb.style.cssText="display:none;margin:10px auto;display:block;visibility:hidden";nb.textContent="Question suivante →";nb.id="fb-next";
+  nb.addEventListener("click",function(){fbIdx++;renderFill();});
+  body.appendChild(nb);
+}
+function answerFill(el,idx){
+  if(document.querySelector(".fbopt.cor,.fbopt.wrg"))return;
+  document.querySelectorAll(".fbopt").forEach(function(o){o.classList.add("dis");});
+  var fb=document.getElementById("fb-fb");var nb=document.getElementById("fb-next");
+  if(idx===fbCorr){el.classList.add("cor");fb.style.color="var(--green)";fb.textContent="✅ Excellent ! +20 points";gScore+=20;updScore();S.correct++;document.getElementById("p-c").textContent=S.correct;addXP(20);toast("🎯 Parfait !");}
+  else{el.classList.add("wrg");document.querySelectorAll(".fbopt")[fbCorr].classList.add("cor");fb.style.color="var(--red)";fb.textContent="❌ La bonne reponse etait : "+fbOpts[fbCorr];toast("❌ Dommage !",false);}
+  if(nb){nb.style.visibility="visible";}
+}
+
+// SPEED QUIZ
+function buildSpeed(){
+  openOverlay("⚡ Le Sprint");
+  S.games++;document.getElementById("p-g").textContent=S.games;
+  gScore=0;sqPVs=getGPVs();sqIdx=0;
+  renderSpeed();addXP(10);
+}
+function renderSpeed(){
+  if(sqTmr)clearInterval(sqTmr);
+  var body=document.getElementById("ov-body");
+  var maxQ=Math.min(sqPVs.length,12);
+  if(sqIdx>=maxQ){
+    body.innerHTML="";
+    var d=document.createElement("div");d.style.cssText="text-align:center;padding:18px";
+    d.innerHTML="<div style='font-size:50px;margin-bottom:11px'>"+(gScore>=100?"🏆":"⚡")+"</div><div style='font-family:Fredoka One,cursive;font-size:28px;color:var(--gold)'>"+gScore+" points !</div><div style='margin-top:9px;font-size:13px;color:rgba(255,255,255,.4)'>"+(gScore>=150?"Impressionnant !":"Continue de pratiquer !")+"</div>";
+    var rb=document.createElement("button");rb.className="btn btnb btns";rb.style.marginTop="13px";rb.textContent="🔄 Rejouer";
+    rb.addEventListener("click",function(){sqPVs=getGPVs();sqIdx=0;gScore=0;updScore();renderSpeed();});
+    d.appendChild(rb);body.appendChild(d);return;
+  }
+  var pv=sqPVs[sqIdx];sqDone=false;sqTime=10;
+  var wrongs=shuffle(PV.filter(function(p){return p.pv!==pv.pv&&p.l<=S.level;})).slice(0,3).map(function(p){return p.m;});
+  sqOpts=shuffle([pv.m].concat(wrongs));sqCorr=sqOpts.indexOf(pv.m);
+  body.innerHTML="";
+  var tw=document.createElement("div");tw.className="stimer";
+  var tn=document.createElement("div");tn.className="stime";tn.id="sq-time";tn.textContent=sqTime;
+  var tb=document.createElement("div");tb.className="stimebar";
+  var tf=document.createElement("div");tf.className="stimefill";tf.id="sq-fill";tf.style.width="100%";
+  tb.appendChild(tf);var tc=document.createElement("div");tc.style.cssText="font-family:Orbitron,sans-serif;font-size:9px;color:rgba(255,255,255,.26)";tc.textContent=(sqIdx+1)+"/"+maxQ;
+  tw.appendChild(tn);tw.appendChild(tb);tw.appendChild(tc);body.appendChild(tw);
+  var pvel=document.createElement("div");pvel.className="spv";pvel.textContent=pv.em+" "+pv.pv;body.appendChild(pvel);
+  var qi=document.createElement("div");qi.style.cssText="font-size:11px;color:rgba(255,255,255,.3);text-align:center;margin-bottom:9px;font-weight:600";qi.textContent="Quelle est la signification ?";body.appendChild(qi);
+  var og=document.createElement("div");og.className="sopts";
+  sqOpts.forEach(function(o,i){
+    var btn=document.createElement("div");btn.className="sopt";btn.textContent=o;
+    btn.addEventListener("click",function(){answerSpeed(btn,i);});
+    og.appendChild(btn);
+  });
+  body.appendChild(og);
+  var fb=document.createElement("div");fb.className="feedback";fb.id="sq-fb";body.appendChild(fb);
+  sqTmr=setInterval(function(){
+    sqTime--;
+    var t=document.getElementById("sq-time"),f=document.getElementById("sq-fill");
+    if(t)t.textContent=sqTime;if(f)f.style.width=(sqTime/10*100)+"%";
+    if(sqTime<=3&&t)t.style.color="var(--red)";
+    if(sqTime<=0){clearInterval(sqTmr);if(!sqDone){sqDone=true;toast("⏰ Temps ecoule !",false);setTimeout(function(){sqIdx++;renderSpeed();},800);}}
+  },1000);
+}
+function answerSpeed(el,idx){
+  if(sqDone)return;sqDone=true;clearInterval(sqTmr);
+  document.querySelectorAll(".sopt").forEach(function(o){o.classList.add("dis");});
+  var fb=document.getElementById("sq-fb");var bonus=Math.max(1,Math.floor(sqTime/10*18));
+  if(idx===sqCorr){el.classList.add("cor");gScore+=10+bonus;updScore();S.correct++;document.getElementById("p-c").textContent=S.correct;fb.style.color="var(--green)";fb.textContent="✅ +"+(10+bonus)+" pts ! (bonus vitesse +"+bonus+")";addXP(15);toast("⚡ +"+(10+bonus)+" pts !");}
+  else{el.classList.add("wrg");document.querySelectorAll(".sopt")[sqCorr].classList.add("cor");fb.style.color="var(--red)";fb.textContent="❌ "+sqOpts[sqCorr];toast("❌ Dommage !",false);}
+  setTimeout(function(){sqIdx++;renderSpeed();},1100);
+}
+
+// FLASHCARD
+function buildFlash(){
+  openOverlay("🔁 Les Flashcards");
+  S.games++;document.getElementById("p-g").textContent=S.games;
+  gScore=0;fcPVs=getGPVs();fcIdx=0;fcFlipped=false;
+  renderFlash();addXP(10);
+}
+function renderFlash(){
+  var body=document.getElementById("ov-body");
+  if(fcIdx>=fcPVs.length){
+    body.innerHTML="";
+    var d=document.createElement("div");d.style.cssText="text-align:center;padding:18px";
+    d.innerHTML="<div style='font-size:50px;margin-bottom:11px'>🎓</div><div style='font-family:Fredoka One,cursive;font-size:26px;color:var(--gold)'>Revision terminee !</div><div style='margin-top:8px;font-size:13px;color:rgba(255,255,255,.38)'>"+fcPVs.length+" flashcards revisees</div>";
+    var rb=document.createElement("button");rb.className="btn btnb btns";rb.style.marginTop="13px";rb.textContent="🔄 Recommencer";
+    rb.addEventListener("click",function(){fcPVs=shuffle(fcPVs);fcIdx=0;renderFlash();});
+    d.appendChild(rb);body.appendChild(d);return;
+  }
+  var pv=fcPVs[fcIdx];fcFlipped=false;
+  body.innerHTML="";
+  var info=document.createElement("div");info.style.cssText="font-family:Orbitron,sans-serif;font-size:9px;color:rgba(255,255,255,.26);text-align:center;margin-bottom:11px";
+  info.textContent=(fcIdx+1)+" / "+fcPVs.length+" — Clique pour retourner la carte";body.appendChild(info);
+  var wrap=document.createElement("div");wrap.className="fcwrap";
+  var card=document.createElement("div");card.className="fcard";card.id="fcard";
+  var front=document.createElement("div");front.className="fface ffront";
+  front.innerHTML="<div style='font-size:26px;margin-bottom:7px'>"+pv.em+"</div><div class='fcpv'>"+pv.pv+"</div><div class='fchint'>👆 Clique pour voir la signification</div>";
+  var back=document.createElement("div");back.className="fface fback";
+  back.innerHTML="<div class='fcm'>"+pv.m+"</div><div class='fce'>"+pv.e+"</div><div style='margin-top:7px;font-size:10px;color:rgba(0,255,136,.5);font-weight:700'>→ "+pv.f+"</div><div style='margin-top:7px;font-size:9px;background:rgba(255,210,52,.07);border:1px solid rgba(255,210,52,.2);border-radius:7px;padding:3px 9px;color:rgba(255,210,52,.65);font-weight:700'>💡 "+pv.tip+"</div>";
+  card.appendChild(front);card.appendChild(back);wrap.appendChild(card);body.appendChild(wrap);
+  card.addEventListener("click",function(){fcFlipped=!fcFlipped;card.classList.toggle("flipped",fcFlipped);if(fcFlipped)addXP(3);});
+  var nav=document.createElement("div");nav.className="fcnav";
+  var prev=document.createElement("button");prev.className="btn btns";prev.style.cssText="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)";prev.textContent="← Precedent";
+  prev.addEventListener("click",function(){if(fcIdx>0){fcIdx--;renderFlash();}});
+  var next=document.createElement("button");next.className="btn btnb btns";next.textContent="Suivant →";
+  next.addEventListener("click",function(){fcIdx++;addXP(5);renderFlash();});
+  nav.appendChild(prev);nav.appendChild(next);body.appendChild(nav);
+}
+
+// ── ACHIEVEMENTS ───────────────────────────────────────────────────────
+var ACHS=[
+  {id:"first",icon:"⭐",n:"Premiere etoile",d:"Gagne tes premiers XP",bc:"rgba(255,210,52,.42)",bg:"rgba(255,210,52,.08)",cond:function(){return S.xp>=5;}},
+  {id:"fuse",icon:"⚗️",n:"Chimiste",d:"Effectue 10 fusions",bc:"rgba(0,212,255,.42)",bg:"rgba(0,212,255,.08)",cond:function(){return S.xp>=60;}},
+  {id:"g5",icon:"🎮",n:"Joueur",d:"Joue 5 jeux",bc:"rgba(191,95,255,.42)",bg:"rgba(191,95,255,.08)",cond:function(){return S.games>=5;}},
+  {id:"c20",icon:"🎯",n:"Precis",d:"20 bonnes reponses",bc:"rgba(0,255,136,.42)",bg:"rgba(0,255,136,.08)",cond:function(){return S.correct>=20;}},
+  {id:"xp100",icon:"🔥",n:"Motive",d:"100 XP gagnes",bc:"rgba(255,140,0,.42)",bg:"rgba(255,140,0,.08)",cond:function(){return S.xp>=100;}},
+  {id:"xp500",icon:"🏆",n:"Champion",d:"500 XP gagnes",bc:"rgba(255,210,52,.62)",bg:"rgba(255,210,52,.13)",cond:function(){return S.xp>=500;}},
+  {id:"c50",icon:"🧠",n:"Expert",d:"50 bonnes reponses",bc:"rgba(0,255,136,.62)",bg:"rgba(0,255,136,.13)",cond:function(){return S.correct>=50;}},
+  {id:"dict",icon:"📖",n:"Bibliothecaire",d:"Visite le dictionnaire",bc:"rgba(0,229,204,.42)",bg:"rgba(0,229,204,.08)",cond:function(){return S.games>=1;}},
+];
+function checkAch(){ACHS.forEach(function(a){if(!S.ach[a.id]&&a.cond()){S.ach[a.id]=true;toast("🏅 Badge : "+a.n+" !");setTimeout(buildAch,350);}});}
+function buildAch(){var el=document.getElementById("ach-grid");if(!el)return;el.innerHTML="";ACHS.forEach(function(a){var d=document.createElement("div");d.className="ach "+(S.ach[a.id]?"unlocked":"locked");d.style.cssText="border-color:"+a.bc+";background:"+a.bg;d.innerHTML="<div class='achi'>"+a.icon+"</div><div class='achn'>"+a.n+"</div><div class='achd'>"+a.d+"</div>";el.appendChild(d);});}
+function buildProgress(){document.getElementById("p-xp").textContent=S.xp;document.getElementById("p-g").textContent=S.games;document.getElementById("p-c").textContent=S.correct;document.getElementById("p-s").textContent=S.streak;}
+
+// ── WIRE UP ────────────────────────────────────────────────────────────
+
+// ── SOUND & MUSIC SYSTEM ─────────────────────────────────────────────────────
+var audioCtx=null;var musicNodes=[];var musicGain=null;var soundOn=true;var musicOn=false;
+function initAudio(){if(audioCtx)return;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){soundOn=false;}}
+function beep(freq,dur,vol,type,delay){if(!soundOn||!audioCtx)return;var o=audioCtx.createOscillator();var g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(0,audioCtx.currentTime+(delay||0));g.gain.linearRampToValueAtTime(vol||0.15,audioCtx.currentTime+(delay||0)+0.01);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(delay||0)+dur);o.start(audioCtx.currentTime+(delay||0));o.stop(audioCtx.currentTime+(delay||0)+dur+0.05);}
+function playClick(){initAudio();beep(660,0.06,0.1,"square");}
+function playCorrect(){initAudio();beep(440,0.1,0.12,"sine",0);beep(550,0.1,0.12,"sine",0.1);beep(660,0.18,0.15,"sine",0.2);}
+function playWrong(){initAudio();beep(200,0.15,0.12,"sawtooth",0);beep(180,0.2,0.1,"sawtooth",0.15);}
+function playWin(){initAudio();var notes=[523,659,784,1047];notes.forEach(function(n,i){beep(n,0.18,0.14,"sine",i*0.12);});}
+function playXP(){initAudio();beep(800,0.08,0.1,"sine",0);beep(1000,0.1,0.1,"sine",0.09);}
+function playFusion(){initAudio();if(!audioCtx)return;var o=audioCtx.createOscillator();var g=audioCtx.createGain();var filter=audioCtx.createBiquadFilter();o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);filter.type="lowpass";filter.frequency.value=800;o.type="sawtooth";o.frequency.setValueAtTime(60,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(400,audioCtx.currentTime+0.3);o.frequency.exponentialRampToValueAtTime(100,audioCtx.currentTime+0.8);g.gain.setValueAtTime(0.18,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.9);o.start();o.stop(audioCtx.currentTime+1);}
+function playFlip(){initAudio();beep(880,0.05,0.08,"sine");}
+function startMusic(){
+  if(!soundOn)return;initAudio();if(!audioCtx)return;stopMusic();musicOn=true;
+  var mgain=audioCtx.createGain();mgain.gain.value=0;mgain.connect(audioCtx.destination);musicGain=mgain;
+  mgain.gain.linearRampToValueAtTime(0.04,audioCtx.currentTime+2);
+  var freqs=[174.6,220,261.6,329.6,392,440];
+  freqs.forEach(function(f,i){
+    var o=audioCtx.createOscillator();var og=audioCtx.createGain();
+    o.connect(og);og.connect(mgain);
+    o.type=i%2===0?"sine":"triangle";
+    o.frequency.value=f*(1+Math.random()*0.002);
+    og.gain.value=0.15+Math.random()*0.1;
+    var lfo=audioCtx.createOscillator();var lfog=audioCtx.createGain();
+    lfo.connect(lfog);lfog.connect(og.gain);
+    lfo.frequency.value=0.05+Math.random()*0.08;lfog.gain.value=0.04;
+    lfo.start();o.start();
+    musicNodes.push(o);musicNodes.push(lfo);
+  });
+  var rev=audioCtx.createConvolver();
+  var impulse=audioCtx.createBuffer(2,audioCtx.sampleRate*2,audioCtx.sampleRate);
+  for(var ch=0;ch<2;ch++){var d=impulse.getChannelData(ch);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);}
+  rev.buffer=impulse;mgain.connect(rev);rev.connect(audioCtx.destination);
+  musicNodes.push(rev);
+  document.getElementById("music-btn").classList.add("on");
+  document.getElementById("music-btn").textContent="🔊 Musique";
+}
+function stopMusic(){
+  musicOn=false;
+  musicNodes.forEach(function(n){try{n.stop();}catch(e){}});musicNodes=[];
+  if(musicGain){musicGain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+0.5);}
+  musicGain=null;
+  var btn=document.getElementById("music-btn");
+  if(btn){btn.classList.remove("on");btn.textContent="🎵 Musique";}
+}
+function toggleMusic(){if(musicOn)stopMusic();else startMusic();}
+// Patch addXP to play sound
+var _origAddXP=addXP;
+addXP=function(n){_origAddXP(n);if(n>=20)playXP();};
+// Patch toast to play sound
+var _origToast=toast;
+toast=function(msg,ok){_origToast(msg,ok);if(ok===false)playWrong();else playCorrect();};
+
+
+// ── 3-WORD LAB ────────────────────────────────────────────────────────────────
+var selE=null;
+function show3WordSection(){
+  var s=document.getElementById("p3-section");
+  if(s)s.style.display=S.level>=2?"block":"none";
+}
+document.addEventListener("click",function(ev){
+  if(ev.target.classList.contains("p3btn")){
+    playClick();
+    document.querySelectorAll(".p3btn").forEach(function(x){x.classList.remove("on");});
+    ev.target.classList.add("on");
+    selE=ev.target.dataset.e;
+    if(selV&&selP)trigFusion3();
+  }
+  if(ev.target.classList.contains("vbtn")||ev.target.classList.contains("pbtn")){
+    playClick();
+  }
+});
+function trigFusion3(){
+  if(!selV||!selP)return;
+  fusPhase="orbit";fusT=0;fusSparks=[];fusV=selV;fusP=selP;
+  document.getElementById("fusion-info").innerHTML="<div class=\'fi-wait\'>⚡ Fusion 3-mots en cours...</div>";
+  addXP(8);
+  setTimeout(function(){showFusResult3();},3000);
+}
+var _origTrigFusion=trigFusion;
+trigFusion=function(){
+  playClick();
+  if(selE){selE=null;document.querySelectorAll(".p3btn").forEach(function(x){x.classList.remove("on");});}
+  _origTrigFusion();
+};
+var _origShowFusResult=showFusResult;
+showFusResult=function(){
+  if(selE){showFusResult3();return;}
+  _origShowFusResult();
+  playFusion();
+};
+function showFusResult3(){
+  if(!selV||!selP||!selE){_origShowFusResult();return;}
+  var k=selV+"+"+selP+"+"+selE;
+  var d=FDB3[k]||FDB3[selV+"+"+selP+"+"];
+  var info=document.getElementById("fusion-info");
+  var label=selV+" "+selP+(selE?" "+selE:"");
+  if(d){
+    info.innerHTML="<div class=\'fi-res\'><div class=\'fi-pv\'>"+(label)+"</div><div class=\'fi-m\'>"+d.m+"</div><div class=\'fi-e\'>"+d.e+"</div><div class=\'fi-t\'>💡 "+d.tip+"</div><div style=\'margin-top:6px;font-size:10px;font-family:Orbitron,sans-serif;color:rgba(191,95,255,.6);letter-spacing:1px\'>⚗️ 3 MOTS</div></div>";
+  } else {
+    info.innerHTML="<div class=\'fi-res\'><div class=\'fi-pv\'>"+(label)+"</div><div style=\'font-size:12px;color:rgba(255,165,0,.6);font-weight:700;margin-top:8px\'>Combinaison rare !<br>Essaie une autre ✨</div></div>";
+  }
+  playFusion();
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+  document.getElementById("music-btn").addEventListener("click",function(){initAudio();toggleMusic();});
+  document.querySelector('[data-tab="cours"]').addEventListener("click",function(){showTab("cours");});
+  show3WordSection();
+
+  document.getElementById("lvl-btn-1").addEventListener("click",function(){startApp(1);});
+  document.getElementById("lvl-btn-2").addEventListener("click",function(){startApp(2);});
+  document.getElementById("lvl-btn-3").addEventListener("click",function(){startApp(3);});
+  document.getElementById("h-back").addEventListener("click",function(){showPage("pg-welcome");});
+  document.getElementById("ov-close").addEventListener("click",closeOverlay);
+  document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab);});});
+  document.getElementById("game-memory").addEventListener("click",buildMemory);
+  document.getElementById("game-fill").addEventListener("click",buildFill);
+  document.getElementById("game-speed").addEventListener("click",buildSpeed);
+  document.getElementById("game-flash").addEventListener("click",buildFlash);
+});
+</script>
+</body>
+</html>
